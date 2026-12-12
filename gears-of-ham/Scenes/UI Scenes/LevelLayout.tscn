@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://wyquptjadbo2"]
+
+[ext_resource type="PackedScene" uid="uid://dh2gmsyn1j8mh" path="res://Scenes/UI Scenes/Inventory Gear.tscn" id="1_p8kwh"]
+[ext_resource type="PackedScene" uid="uid://bvhs24jcydn1w" path="res://Scenes/UI Scenes/GoalGearInfo.tscn" id="2_7r0sg"]
+[ext_resource type="PackedScene" uid="uid://bnwc15wy5qe6f" path="res://Scenes/UI Scenes/GameGearInfo.tscn" id="3_qq6tr"]
+
+[node name="Control" type="Control" unique_id=1468897536]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1537980493]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="InventoryBackground" type="MarginContainer" parent="." unique_id=1567595252]
+layout_mode = 0
+offset_right = 520.0
+offset_bottom = 1080.0
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 160
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 60
+
+[node name="Background" type="ColorRect" parent="InventoryBackground" unique_id=232998962]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+color = Color(0.8745098, 0.8745098, 0.8745098, 0.5686275)
+
+[node name="Inventory Panel" type="VBoxContainer" parent="." unique_id=1506134905]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 240.0
+offset_right = 456.0
+offset_bottom = 936.0
+theme_override_constants/separation = 150
+
+[node name="InventoryGear" parent="Inventory Panel" unique_id=760405114 instance=ExtResource("1_p8kwh")]
+layout_mode = 2
+
+[node name="InventoryGear2" parent="Inventory Panel" unique_id=1599635414 instance=ExtResource("1_p8kwh")]
+layout_mode = 2
+
+[node name="InventoryGear3" parent="Inventory Panel" unique_id=269607932 instance=ExtResource("1_p8kwh")]
+layout_mode = 2
+
+[node name="LevelPanel" type="MarginContainer" parent="." unique_id=1415803866]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 160.0
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 30
+
+[node name="Background2" type="ColorRect" parent="LevelPanel" unique_id=581310651]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+color = Color(0.8745098, 0.8745098, 0.8745098, 0.5686275)
+
+[node name="LevelLabel" type="RichTextLabel" parent="LevelPanel" unique_id=1103113748]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 80
+text = "Level 1"
+scroll_active = false
+vertical_alignment = 1
+
+[node name="GoalGear" parent="." unique_id=1634346138 instance=ExtResource("2_7r0sg")]
+layout_mode = 1
+offset_left = 1592.0
+offset_top = 776.0
+offset_right = -200.0
+offset_bottom = -176.0
+
+[node name="HamterGear" parent="." unique_id=1798548317 instance=ExtResource("3_qq6tr")]
+layout_mode = 1
+offset_left = 760.0
+offset_top = 184.0
+offset_right = -1032.0
+offset_bottom = -768.0
+
+[node name="Label" type="Label" parent="." unique_id=590195444]
+layout_mode = 0
+offset_left = 784.0
+offset_top = 240.0
+offset_right = 844.0
+offset_bottom = 263.0
+text = "Hamter"
+
+[node name="Label2" type="Label" parent="." unique_id=31021038]
+layout_mode = 0
+offset_left = 1632.0
+offset_top = 816.0
+offset_right = 1692.0
+offset_bottom = 839.0
+text = "Goal"

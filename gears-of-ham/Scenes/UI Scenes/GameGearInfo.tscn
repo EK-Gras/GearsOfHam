@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bnwc15wy5qe6f"]
+
+[ext_resource type="Script" uid="uid://dq4tev78llqvj" path="res://Scripts/UI Scripts/InventoryGearButton.gd" id="1_6x00k"]
+
+[node name="Control" type="Control" unique_id=760405114]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -64.0
+offset_right = -1856.0
+offset_bottom = -1016.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_6x00k")
+
+[node name="OutwardContainer" type="MarginContainer" parent="." unique_id=312110557]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -104.0
+offset_top = -96.0
+offset_right = 88.0
+offset_bottom = 96.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Gear Teeth Display" type="RichTextLabel" parent="OutwardContainer" unique_id=409184029]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+text = "TEETH_NUMBER"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="GearContainer" type="MarginContainer" parent="OutwardContainer" unique_id=528122699]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="GearSpeed" type="RichTextLabel" parent="OutwardContainer/GearContainer" unique_id=54857257]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+text = "RPM"
+horizontal_alignment = 1
+vertical_alignment = 2
