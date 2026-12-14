@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://jjvta4j4ou8w"]
+
+[ext_resource type="Script" uid="uid://balvaewsqor1c" path="res://Scripts/UI Scripts/options_menu.gd" id="1_vsofd"]
+[ext_resource type="PackedScene" uid="uid://bslnh446hi4lb" path="res://Scenes/UI Scenes/Menus/Transition/SceneTransition.tscn" id="2_hhj4g"]
+[ext_resource type="Theme" uid="uid://58elhy7huw0d" path="res://Resources/MenuTheme.tres" id="3_c80n6"]
+
+[node name="OptionsMenu" type="Node2D" unique_id=1005753432]
+script = ExtResource("1_vsofd")
+
+[node name="Manager" type="Control" parent="." unique_id=269407231]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_c80n6")
+
+[node name="PanelContainer" type="PanelContainer" parent="Manager" unique_id=603286345]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Manager/PanelContainer" unique_id=601647010]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Title" type="RichTextLabel" parent="Manager/PanelContainer/VBoxContainer" unique_id=399261683]
+layout_mode = 2
+theme_type_variation = &"RichTextTitle"
+text = "Options"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Back" type="Button" parent="Manager/PanelContainer/VBoxContainer" unique_id=1808420891]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Back"
+
+[node name="SceneTransition" parent="." unique_id=2061957532 instance=ExtResource("2_hhj4g")]
+
+[node name="Fade_Timer" type="Timer" parent="SceneTransition" unique_id=1583437996]
+wait_time = 0.3
+one_shot = true
+
+[connection signal="pressed" from="Manager/PanelContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]
+[connection signal="timeout" from="SceneTransition/Fade_Timer" to="." method="_on_fade_timer_timeout"]

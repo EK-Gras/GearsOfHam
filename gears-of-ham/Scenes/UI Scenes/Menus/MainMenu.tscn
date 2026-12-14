@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://dkrmtrky8ljwy"]
+
+[ext_resource type="Theme" uid="uid://58elhy7huw0d" path="res://Resources/MenuTheme.tres" id="1_h2ypf"]
+[ext_resource type="Script" uid="uid://clgxeskunmjk" path="res://Scripts/UI Scripts/main_menu.gd" id="2_vq3uf"]
+[ext_resource type="PackedScene" uid="uid://bslnh446hi4lb" path="res://Scenes/UI Scenes/Menus/Transition/SceneTransition.tscn" id="3_g2dfc"]
+
+[node name="MainMenu" type="Node2D" unique_id=665008762]
+script = ExtResource("2_vq3uf")
+
+[node name="Manager" type="Control" parent="." unique_id=587054038]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_h2ypf")
+
+[node name="PanelContainer" type="PanelContainer" parent="Manager" unique_id=116203304]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Manager/PanelContainer" unique_id=1228510378]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Title" type="RichTextLabel" parent="Manager/PanelContainer/VBoxContainer" unique_id=1609462911]
+layout_mode = 2
+theme_type_variation = &"RichTextTitle"
+text = "Gears of Ham"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Play" type="Button" parent="Manager/PanelContainer/VBoxContainer" unique_id=371682746]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Play"
+
+[node name="Options" type="Button" parent="Manager/PanelContainer/VBoxContainer" unique_id=1025292405]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Options"
+
+[node name="Credits" type="Button" parent="Manager/PanelContainer/VBoxContainer" unique_id=845293101]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Credits"
+
+[node name="SceneTransition" parent="." unique_id=2061957532 instance=ExtResource("3_g2dfc")]
+visible = false
+
+[node name="Fade_Timer" type="Timer" parent="SceneTransition" unique_id=349756075]
+wait_time = 0.3
+one_shot = true
+
+[connection signal="pressed" from="Manager/PanelContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Manager/PanelContainer/VBoxContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="Manager/PanelContainer/VBoxContainer/Credits" to="." method="_on_credits_pressed"]
+[connection signal="timeout" from="SceneTransition/Fade_Timer" to="." method="_on_fade_timer_timeout"]

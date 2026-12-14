@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bad87v1fj0abk"]
+
+[ext_resource type="PackedScene" uid="uid://wyquptjadbo2" path="res://Scenes/UI Scenes/LevelLayout.tscn" id="1_5jgm0"]
+
+[node name="Level1" type="Node2D" unique_id=1651300992]
+
+[node name="UI" parent="." unique_id=1468897536 instance=ExtResource("1_5jgm0")]
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[editable path="UI"]

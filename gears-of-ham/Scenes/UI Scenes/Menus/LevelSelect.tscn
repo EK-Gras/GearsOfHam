@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://e1fdor36syea"]
+
+[ext_resource type="Script" uid="uid://dtcerigqu4mes" path="res://Scripts/UI Scripts/level_selector.gd" id="1_uqc0u"]
+[ext_resource type="Theme" uid="uid://58elhy7huw0d" path="res://Resources/MenuTheme.tres" id="2_cntqx"]
+[ext_resource type="PackedScene" uid="uid://bslnh446hi4lb" path="res://Scenes/UI Scenes/Menus/Transition/SceneTransition.tscn" id="3_7i7v6"]
+
+[node name="LevelSelect" type="Node2D" unique_id=369954657]
+script = ExtResource("1_uqc0u")
+
+[node name="Manager" type="Control" parent="." unique_id=65309265]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_cntqx")
+
+[node name="PanelContainer" type="PanelContainer" parent="Manager" unique_id=60730604]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Manager/PanelContainer" unique_id=287454858]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 80
+
+[node name="Title" type="RichTextLabel" parent="Manager/PanelContainer/VBoxContainer" unique_id=736774374]
+layout_mode = 2
+theme_type_variation = &"RichTextTitle"
+theme_override_font_sizes/normal_font_size = 200
+text = "Level Select"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="LevelGrid" type="GridContainer" parent="Manager/PanelContainer/VBoxContainer" unique_id=1946146545]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 6
+
+[node name="Level 1" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=2020371549]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "1"
+
+[node name="Level 2" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=1428049166]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+disabled = true
+text = "2"
+
+[node name="Level 3" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=610885976]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+disabled = true
+text = "3"
+
+[node name="Level 4" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=196873513]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+disabled = true
+text = "4"
+
+[node name="Level 5" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=971321662]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+disabled = true
+text = "5"
+
+[node name="Level 6" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=519784555]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+disabled = true
+text = "6"
+
+[node name="Level 7" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=1372202969]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+disabled = true
+text = "7"
+
+[node name="Level 8" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=881714024]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+disabled = true
+text = "8"
+
+[node name="Level 9" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=940971576]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+disabled = true
+text = "9"
+
+[node name="Level 10" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=866481630]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+disabled = true
+text = "10"
+
+[node name="Level 11" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=440983400]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+disabled = true
+text = "11"
+
+[node name="Level 12" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=458143537]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+disabled = true
+text = "12"
+
+[node name="Back" type="Button" parent="Manager/PanelContainer/VBoxContainer" unique_id=827011405]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Back"
+
+[node name="SceneTransition" parent="." unique_id=2061957532 instance=ExtResource("3_7i7v6")]
+visible = false
+
+[node name="Fade_Timer" type="Timer" parent="SceneTransition" unique_id=1407764905]
+wait_time = 0.3
+one_shot = true
+
+[connection signal="pressed" from="Manager/PanelContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]
+[connection signal="timeout" from="SceneTransition/Fade_Timer" to="." method="_on_fade_timer_timeout"]

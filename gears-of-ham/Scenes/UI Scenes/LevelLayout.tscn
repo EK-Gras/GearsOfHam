@@ -1,10 +1,8 @@
 [gd_scene format=3 uid="uid://wyquptjadbo2"]
 
 [ext_resource type="PackedScene" uid="uid://dh2gmsyn1j8mh" path="res://Scenes/UI Scenes/Inventory Gear.tscn" id="1_p8kwh"]
-[ext_resource type="PackedScene" uid="uid://bvhs24jcydn1w" path="res://Scenes/UI Scenes/GoalGearInfo.tscn" id="2_7r0sg"]
-[ext_resource type="PackedScene" uid="uid://bnwc15wy5qe6f" path="res://Scenes/UI Scenes/GameGearInfo.tscn" id="3_qq6tr"]
 
-[node name="Control" type="Control" unique_id=1468897536]
+[node name="LevelLayout" type="Control" unique_id=1468897536]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -72,33 +70,3 @@ theme_override_font_sizes/normal_font_size = 80
 text = "Level 1"
 scroll_active = false
 vertical_alignment = 1
-
-[node name="GoalGear" parent="." unique_id=1634346138 instance=ExtResource("2_7r0sg")]
-layout_mode = 1
-offset_left = 1592.0
-offset_top = 776.0
-offset_right = -200.0
-offset_bottom = -176.0
-
-[node name="HamterGear" parent="." unique_id=1798548317 instance=ExtResource("3_qq6tr")]
-layout_mode = 1
-offset_left = 760.0
-offset_top = 184.0
-offset_right = -1032.0
-offset_bottom = -768.0
-
-[node name="Label" type="Label" parent="." unique_id=590195444]
-layout_mode = 0
-offset_left = 784.0
-offset_top = 240.0
-offset_right = 844.0
-offset_bottom = 263.0
-text = "Hamter"
-
-[node name="Label2" type="Label" parent="." unique_id=31021038]
-layout_mode = 0
-offset_left = 1632.0
-offset_top = 816.0
-offset_right = 1692.0
-offset_bottom = 839.0
-text = "Goal"
