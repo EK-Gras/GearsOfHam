@@ -1,11 +1,62 @@
 [gd_scene format=3 uid="uid://bad87v1fj0abk"]
 
 [ext_resource type="PackedScene" uid="uid://wyquptjadbo2" path="res://Scenes/UI Scenes/LevelLayout.tscn" id="1_5jgm0"]
+[ext_resource type="Script" uid="uid://ch64rjki160mb" path="res://Scripts/GearLogics/level_condition.gd" id="1_kri6y"]
+[ext_resource type="Script" uid="uid://bly17yetgy83j" path="res://Scripts/UI Scripts/gear_board.gd" id="3_4d3fe"]
+[ext_resource type="Script" uid="uid://18fa8xg0udt2" path="res://Scripts/GearLogics/starter_gear.gd" id="4_3ipdw"]
+[ext_resource type="Script" uid="uid://baf8lnnwcglxs" path="res://Scripts/GearLogics/gear_object.gd" id="5_8h4de"]
 
 [node name="Level1" type="Node2D" unique_id=1651300992]
+
+[node name="LevelCondition" type="Node" parent="." unique_id=678171548 node_paths=PackedStringArray("target_gear")]
+script = ExtResource("1_kri6y")
+target_gear = NodePath("../GearBoard/TargetGear")
+win_path = "\"res://Scenes/UI Scenes/Menus/MainMenu.tscn\""
+metadata/_custom_type_script = "uid://ch64rjki160mb"
 
 [node name="UI" parent="." unique_id=1468897536 instance=ExtResource("1_5jgm0")]
 offset_right = 1920.0
 offset_bottom = 1080.0
+
+[node name="InventoryGear" parent="UI/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="0" unique_id=760405114]
+teeth = 8
+count = 3
+
+[node name="InventoryGear2" parent="UI/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="1" unique_id=1599635414]
+teeth = 10
+count = 2
+
+[node name="InventoryGear3" parent="UI/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="2" unique_id=269607932]
+teeth = 12
+count = 1
+
+[node name="GearBoard" type="Control" parent="." unique_id=962489420 node_paths=PackedStringArray("inventory")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+mouse_filter = 2
+script = ExtResource("3_4d3fe")
+inventory = NodePath("../UI/Inventory Panel")
+metadata/_custom_type_script = "uid://bly17yetgy83j"
+
+[node name="StarterGear" type="Node2D" parent="GearBoard" unique_id=638667661]
+position = Vector2(1013, 622)
+script = ExtResource("4_3ipdw")
+movable = null
+metadata/_custom_type_script = "uid://18fa8xg0udt2"
+
+[node name="TargetGear" type="Node2D" parent="GearBoard" unique_id=648217526]
+position = Vector2(1539, 306)
+script = ExtResource("5_8h4de")
+teeth = 12
+color = Color(0.4058858, 0.27307928, 3.3691526e-07, 1)
+metadata/_custom_type_script = "uid://baf8lnnwcglxs"
 
 [editable path="UI"]

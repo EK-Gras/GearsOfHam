@@ -2,56 +2,59 @@
 
 [ext_resource type="Script" uid="uid://dq4tev78llqvj" path="res://Scripts/UI Scripts/InventoryGearButton.gd" id="1_pxru0"]
 
-[node name="Control" type="Control" unique_id=760405114]
-layout_mode = 3
+[node name="Control" type="PanelContainer" unique_id=548293100]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = -1792.0
-offset_bottom = -952.0
+offset_right = -1760.0
+offset_bottom = -920.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 script = ExtResource("1_pxru0")
+teeth = 0
+count = 0
 
 [node name="OutwardContainer" type="MarginContainer" parent="." unique_id=312110557]
-layout_mode = 0
-offset_left = -96.0
-offset_top = -96.0
-offset_right = 96.0
-offset_bottom = 96.0
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
-
-[node name="GearContainer" type="MarginContainer" parent="OutwardContainer" unique_id=528122699]
+custom_minimum_size = Vector2(160, 160)
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="PlaceholderBacground" type="ColorRect" parent="OutwardContainer/GearContainer" unique_id=1916789358]
+[node name="Button" type="Button" parent="OutwardContainer" unique_id=36687312]
 layout_mode = 2
-color = Color(0, 0, 0, 1)
 
-[node name="Gear Teeth Display" type="RichTextLabel" parent="OutwardContainer/GearContainer" unique_id=409184029]
+[node name="MarginContainer" type="MarginContainer" parent="OutwardContainer" unique_id=1786552297]
 layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="OutwardContainer/MarginContainer" unique_id=1328477929]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Gear Teeth Display" type="RichTextLabel" parent="OutwardContainer/MarginContainer/VBoxContainer" unique_id=409184029]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
 text = "TEETH_NUMBER"
 fit_content = true
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="OutwardContainer/GearContainer" unique_id=1948158615]
+[node name="Gear Count" type="RichTextLabel" parent="OutwardContainer/MarginContainer/VBoxContainer" unique_id=54857257]
 layout_mode = 2
-
-[node name="Gear Count" type="RichTextLabel" parent="OutwardContainer" unique_id=54857257]
-layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
 text = "xCount"
 horizontal_alignment = 2
 vertical_alignment = 2
 
-[connection signal="button_down" from="OutwardContainer/GearContainer/Button" to="." method="_on_button_button_down"]
+[connection signal="button_down" from="OutwardContainer/Button" to="." method="_on_button_button_down"]
