@@ -84,6 +84,8 @@ wait_time = 0.3
 one_shot = true
 
 [connection signal="mainMenu" from="PauseMenu" to="." method="_main_menu_emitted"]
+[connection signal="completionSceneChanged" from="SceneTransition/LevelCompleteScreen" to="." method="_completion_scene_changed_emitted"]
 [connection signal="timeout" from="SceneTransition/Fade_Timer" to="." method="_on_fade_timer_timeout"]
 
 [editable path="UI"]
+[editable path="SceneTransition"]

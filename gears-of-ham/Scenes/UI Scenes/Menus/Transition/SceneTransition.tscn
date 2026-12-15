@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://bslnh446hi4lb"]
 
+[ext_resource type="Theme" uid="uid://58elhy7huw0d" path="res://Resources/MenuTheme.tres" id="1_ndjkf"]
+[ext_resource type="Script" uid="uid://cm2w138jacsxb" path="res://Scripts/UI Scripts/level_complete_screen.gd" id="2_uw80c"]
+
 [sub_resource type="Animation" id="Animation_tas37"]
 resource_name = "Fade_In"
 length = 0.3
@@ -32,6 +35,62 @@ tracks/0/keys = {
 "values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_graa6"]
+resource_name = "LevelCompleteIn"
+length = 0.33333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LevelCompleteScreen:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(210, 1088), Vector2(210, 50), Vector2(210, 118)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.33333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0.45882356), Color(0, 0, 0, 0.7058824)]
+}
+
+[sub_resource type="Animation" id="Animation_gnc8t"]
+resource_name = "LevelCompleteOut"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LevelCompleteScreen:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(210, 118), Vector2(210, 50), Vector2(210, 1088)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.33333334, 0.46666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0.7058824), Color(0, 0, 0, 0.7058824), Color(0, 0, 0, 1)]
+}
+
 [sub_resource type="Animation" id="Animation_uw80c"]
 length = 0.001
 tracks/0/type = "value"
@@ -46,11 +105,25 @@ tracks/0/keys = {
 "update": 0,
 "values": [Color(0, 0, 0, 1)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LevelCompleteScreen:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(210, 1088)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_uw80c"]
 _data = {
 &"Fade_In": SubResource("Animation_tas37"),
 &"Fade_Out": SubResource("Animation_ndjkf"),
+&"LevelCompleteIn": SubResource("Animation_graa6"),
+&"LevelCompleteOut": SubResource("Animation_gnc8t"),
 &"RESET": SubResource("Animation_uw80c")
 }
 
@@ -61,3 +134,78 @@ color = Color(0, 0, 0, 1)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=919795746]
 libraries/ = SubResource("AnimationLibrary_uw80c")
+
+[node name="LevelCompleteScreen" type="PanelContainer" parent="." unique_id=1929667571]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -750.0
+offset_top = 548.0
+offset_right = 750.0
+offset_bottom = 1392.001
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_ndjkf")
+script = ExtResource("2_uw80c")
+
+[node name="MarginContainer" type="MarginContainer" parent="LevelCompleteScreen" unique_id=1533046432]
+layout_mode = 2
+theme_override_constants/margin_left = 250
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 250
+theme_override_constants/margin_bottom = 50
+
+[node name="Title" type="RichTextLabel" parent="LevelCompleteScreen/MarginContainer" unique_id=251593445]
+layout_mode = 2
+text = "LEVEL COMPLETED!"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="Star" type="RichTextLabel" parent="LevelCompleteScreen/MarginContainer" unique_id=3626938]
+layout_mode = 2
+text = "Star"
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Star2" type="RichTextLabel" parent="LevelCompleteScreen/MarginContainer" unique_id=2006434871]
+layout_mode = 2
+text = "Star"
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="Star3" type="RichTextLabel" parent="LevelCompleteScreen/MarginContainer" unique_id=1387160862]
+layout_mode = 2
+text = "Star"
+autowrap_mode = 0
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Button Row" type="HBoxContainer" parent="LevelCompleteScreen/MarginContainer" unique_id=752841138]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Replay" type="Button" parent="LevelCompleteScreen/MarginContainer/Button Row" unique_id=691388048]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "Replay"
+
+[node name="LevelSelect" type="Button" parent="LevelCompleteScreen/MarginContainer/Button Row" unique_id=653169489]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "Level Select"
+
+[node name="MainMenu" type="Button" parent="LevelCompleteScreen/MarginContainer/Button Row" unique_id=1384513674]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "Main Menu"
+
+[connection signal="pressed" from="LevelCompleteScreen/MarginContainer/Button Row/Replay" to="LevelCompleteScreen" method="_on_replay_pressed"]
+[connection signal="pressed" from="LevelCompleteScreen/MarginContainer/Button Row/LevelSelect" to="LevelCompleteScreen" method="_on_level_select_pressed"]
+[connection signal="pressed" from="LevelCompleteScreen/MarginContainer/Button Row/MainMenu" to="LevelCompleteScreen" method="_on_main_menu_pressed"]

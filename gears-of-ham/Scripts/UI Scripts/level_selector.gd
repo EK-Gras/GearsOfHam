@@ -53,6 +53,7 @@ func _on_back_pressed() -> void:
 	$SceneTransition.show()
 	$SceneTransition/Fade_Timer.start()
 	$SceneTransition/AnimationPlayer.play("Fade_In")
+	path = "res://Scenes/UI Scenes/Menus/MainMenu.tscn"
 
 func _on_fade_timer_timeout() -> void:
 	#print("timeout")
