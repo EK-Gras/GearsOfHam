@@ -2,16 +2,15 @@ extends Node2D
 
 var loaded = true
 var toLoad = "mainMenu"
-var levelCompleted = false
 
 func _ready() -> void:
 	$SceneTransition/AnimationPlayer.play("Fade_Out")
 	$SceneTransition/Fade_Timer.start()
 
 func _input(event) -> void:
-	# debug check on level completion, comment out later
+	# debug check on level completion, TODO comment out later
 	if event.is_action_pressed("CompleteLevelDebug"):
-		_level_completed_emitted()
+		CompleteLevel()
 
 #region Level Completion
 
@@ -19,11 +18,10 @@ func _input(event) -> void:
 func CompleteLevel():
 	$SceneTransition.show()
 	$SceneTransition/AnimationPlayer.play("LevelCompleteIn")
-	levelCompleted = true
 
 #endregion
 
-#region Transition
+#region Transitions
 func transitionStart():
 	$SceneTransition.show()
 	$SceneTransition/Fade_Timer.start()
@@ -51,8 +49,8 @@ func _on_fade_timer_timeout() -> void:
 
 func _main_menu_emitted() -> void:
 	transitionStart()
-	
-func _level_completed_emitted() -> void:
+
+func _on_level_condition_level_won() -> void:
 	CompleteLevel()
 
 func _completion_scene_changed_emitted(scene) -> void:

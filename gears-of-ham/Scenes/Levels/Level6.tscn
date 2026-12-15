@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://bgu0q0aqvpbgf"]
+
+[ext_resource type="Script" uid="uid://csqmi1y78w6ih" path="res://Scripts/UI Scripts/LevelSignals.gd" id="1_8a64g"]
+[ext_resource type="Script" uid="uid://ch64rjki160mb" path="res://Scripts/GearLogics/level_condition.gd" id="2_bkrib"]
+[ext_resource type="Script" uid="uid://bf38648i2hh4n" path="res://Scripts/GearLogics/win_goal.gd" id="3_dn4hu"]
+[ext_resource type="PackedScene" uid="uid://wyquptjadbo2" path="res://Scenes/UI Scenes/LevelLayout.tscn" id="4_vxd2s"]
+[ext_resource type="Script" uid="uid://bly17yetgy83j" path="res://Scripts/UI Scripts/gear_board.gd" id="5_x36ee"]
+[ext_resource type="Script" uid="uid://18fa8xg0udt2" path="res://Scripts/GearLogics/starter_gear.gd" id="6_2xsjn"]
+[ext_resource type="Script" uid="uid://baf8lnnwcglxs" path="res://Scripts/GearLogics/gear_object.gd" id="7_ksrqp"]
+[ext_resource type="PackedScene" uid="uid://ct8hoayjc28rk" path="res://Scenes/UI Scenes/Menus/PauseMenu.tscn" id="8_c2vyk"]
+[ext_resource type="PackedScene" uid="uid://bslnh446hi4lb" path="res://Scenes/UI Scenes/Menus/Transition/SceneTransition.tscn" id="9_gxw42"]
+
+[sub_resource type="Resource" id="Resource_kri6y"]
+script = ExtResource("3_dn4hu")
+target_gear = NodePath("../GearBoard/TargetGear")
+metadata/_custom_type_script = "uid://bf38648i2hh4n"
+
+[node name="Level1" type="Node2D" unique_id=1651300992]
+script = ExtResource("1_8a64g")
+
+[node name="LevelCondition" type="Node" parent="." unique_id=678171548]
+script = ExtResource("2_bkrib")
+goals = Array[ExtResource("3_dn4hu")]([SubResource("Resource_kri6y")])
+win_path = "\"res://Scenes/UI Scenes/Menus/MainMenu.tscn\""
+metadata/_custom_type_script = "uid://ch64rjki160mb"
+
+[node name="UI" parent="." unique_id=1468897536 instance=ExtResource("4_vxd2s")]
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="InventoryGear" parent="UI/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="0" unique_id=760405114]
+teeth = 8
+count = 3
+
+[node name="InventoryGear2" parent="UI/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="1" unique_id=1599635414]
+teeth = 10
+count = 2
+
+[node name="InventoryGear3" parent="UI/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="2" unique_id=269607932]
+kind = 1
+teeth = 12
+count = 2
+
+[node name="GearBoard" type="Control" parent="." unique_id=962489420 node_paths=PackedStringArray("inventory")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+mouse_filter = 2
+script = ExtResource("5_x36ee")
+inventory = NodePath("../UI/Inventory Panel")
+metadata/_custom_type_script = "uid://bly17yetgy83j"
+
+[node name="StarterGear" type="Node2D" parent="GearBoard" unique_id=638667661]
+position = Vector2(1013, 622)
+script = ExtResource("6_2xsjn")
+teeth = 12
+show_rpm = false
+metadata/_custom_type_script = "uid://18fa8xg0udt2"
+
+[node name="TargetGear" type="Node2D" parent="GearBoard" unique_id=648217526]
+position = Vector2(1378, 355)
+script = ExtResource("7_ksrqp")
+teeth = 16
+color = Color(0.4058858, 0.27307928, 3.3691526e-07, 1)
+show_rpm = false
+metadata/_custom_type_script = "uid://baf8lnnwcglxs"
+
+[node name="PauseMenu" parent="." unique_id=1841790647 instance=ExtResource("8_c2vyk")]
+offset_left = -5.52
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="SceneTransition" parent="." unique_id=2061957532 instance=ExtResource("9_gxw42")]
+
+[node name="Fade_Timer" type="Timer" parent="SceneTransition" unique_id=1006522864]
+wait_time = 0.3
+one_shot = true
+
+[connection signal="level_won" from="LevelCondition" to="." method="_on_level_condition_level_won"]
+[connection signal="mainMenu" from="PauseMenu" to="." method="_main_menu_emitted"]
+[connection signal="completionSceneChanged" from="SceneTransition/LevelCompleteScreen" to="." method="_completion_scene_changed_emitted"]
+[connection signal="timeout" from="SceneTransition/Fade_Timer" to="." method="_on_fade_timer_timeout"]
+
+[editable path="UI"]
+[editable path="SceneTransition"]
