@@ -138,7 +138,6 @@ size_flags_vertical = 0
 text = "Back"
 
 [node name="SceneTransition" parent="." unique_id=2061957532 instance=ExtResource("3_7i7v6")]
-visible = false
 
 [node name="Fade_Timer" type="Timer" parent="SceneTransition" unique_id=1407764905]
 wait_time = 0.3
