@@ -22,6 +22,11 @@ func CompleteLevel():
 #endregion
 
 #region Transitions
+	pass
+
+#endregion
+
+#region Transition
 func transitionStart():
 	$SceneTransition.show()
 	$SceneTransition/Fade_Timer.start()
@@ -35,6 +40,8 @@ func _on_fade_timer_timeout() -> void:
 	#print("timeout")
 	
 	# check on if loading into level
+func _on_fade_timer_timeout() -> void:
+	#print("timeout")
 	if loaded:
 		$SceneTransition.hide()
 		loaded = not loaded
