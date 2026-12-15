@@ -7,7 +7,14 @@ class_name InventoryGearButton extends Control
 
 signal spawn_requested(button: InventoryGearButton)
 
-@export_enum("8:8", "10:10", "12:12") var teeth: int = 8:
+enum Kind { GEAR, CONVEYOR }
+
+@export var kind: Kind:
+	set(value):
+		kind = value
+		_refresh()
+
+@export_enum("8:8", "10:10", "12:12", "16:16")  var teeth: int = 8:
 	set(value):
 		teeth = value
 		_refresh()
@@ -25,7 +32,7 @@ func _refresh() -> void:
 	if not is_node_ready():
 		return
 	
-	gear_teeth_display.text = str(teeth)
+	gear_teeth_display.text = str(teeth) if kind == Kind.GEAR else "BELT"
 	gear_count.text = "x%d" % count
 	button.disabled = count <= 0
 

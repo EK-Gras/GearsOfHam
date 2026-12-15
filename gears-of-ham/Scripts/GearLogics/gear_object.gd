@@ -1,11 +1,11 @@
 @tool
 class_name Gear extends RotatingPart
 
-const TOOTH_ARC: float = 12.0 # SHARED TOOTH SIZE
-const TOOTH_HEIGHT: float = 7.0
+const TOOTH_ARC: float = 15.0 # SHARED TOOTH SIZE
+const TOOTH_HEIGHT: float = 8.0
 const JAM_COLOR := Color(0.2, 0.05, 0.05)
 
-@export_enum("8:8", "10:10", "12:12") var teeth: int = 8:
+@export_enum("8:8", "10:10", "12:12", "16:16") var teeth: int = 8:
 	set(value):
 		teeth = value
 		queue_redraw()
@@ -15,6 +15,7 @@ const JAM_COLOR := Color(0.2, 0.05, 0.05)
 		color = value
 		queue_redraw()
 
+@export var show_rpm: bool = true
 @export_tool_button("Snap to neighbors") var snap_action: Callable = _snap_in_editor
 
 var source: StarterGear = null
@@ -56,6 +57,11 @@ func snap_to_neighbors(max_distance: float) -> void:
 func _snap_in_editor() -> void:
 	snap_to_neighbors(64.0)
 
+func advance(delta: float) -> void:
+	super(delta)
+	if show_rpm:
+		queue_redraw()
+
 # =======
 # DRAWING
 # =======
@@ -80,3 +86,9 @@ func _draw() -> void:
 	draw_colored_polygon(points, JAM_COLOR if jammed else color)
 	draw_circle(Vector2.ZERO, 5.0, Color.BLACK)
 	draw_line(Vector2.ZERO, Vector2(inner * 0.8, 0.0), Color.BLACK, 2.0)
+	
+	if show_rpm and not Engine.is_editor_hint():
+		draw_set_transform(Vector2.ZERO, -rotation) # Undo gear rotation so text is consistent
+		var font: Font = ThemeDB.fallback_font
+		draw_string_outline(font, Vector2(-40, 30), "%.1f" % rpm, HORIZONTAL_ALIGNMENT_CENTER, 80.0, 16, 4, Color.BLACK)
+		draw_string(font, Vector2(-40, 30), "%.1f" % rpm, HORIZONTAL_ALIGNMENT_CENTER, 80.0, 16, Color.WHITE)

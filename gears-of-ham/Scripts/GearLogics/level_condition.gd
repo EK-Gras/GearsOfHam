@@ -2,54 +2,46 @@ class_name LevelCondition extends Node
 
 signal level_won
 
-enum Goal { SPIN, AT_LEAST_RPM, EXACT_RPM }
-enum Direction { ANY, CLOCKWISE, COUNTERCLOCKWISE }
-
 @export_category("WIN CONDITIONS")
-@export var target_gear: Gear
-@export var goal: Goal = Goal.SPIN
-@export var direction: Direction = Direction.ANY
-
-# Ignored for spin
-@export_category("RPM CONDITION VARIABLES")
-@export var goal_rpm: float = 15.0
-@export var rpm_tolerance: float = 0.1 # Epsilon-nhood
-@export var hold_time: float = 1.0
+@export var goals: Array[WinGoal] = []
 
 @export_category("ON WIN TRANSITION")
 @export var win_path: String = ""
 
 var is_won: bool = false
-var _held: float = 0.0
+var _targets: Array[Gear] = []
+var _held: Array[float] = []
+
+func _ready() -> void:
+	
+	for goal in goals:
+		var node: Node = null
+		if goal != null and not goal.target_gear.is_empty():
+			node = get_node_or_null(goal.target_gear)
+			if node == null and owner != null:
+				node = owner.get_node_or_null(goal.target_gear)
+		if node == null:
+			push_warning("Level Condition: a goal has no valid target gear")
+		_targets.append(node as Gear)
+		_held.append(0.0)
 
 func _process(delta: float) -> void:
 	
-	if is_won or target_gear == null:
+	if is_won or goals.is_empty():
 		return
 		
-	_held = _held + delta if is_met() else 0.0
+	var all_held: bool = true
 	
-	if _held >= hold_time:
+	for i in goals.size():
+		var goal: WinGoal = goals[i]
+		var gear: Gear = _targets[i]
+		var met: bool = goal != null and gear != null and goal.is_met(gear)
+		
+		_held[i] = _held[i] + delta if met else 0.0
+		if goal == null or _held[i] < goal.hold_time:
+			all_held = false
+	
+	if all_held:
 		is_won = true
 		print("LEVEL WON")
 		level_won.emit()
-		
-		#if not win_path.is_empty():
-		#	var timer: SceneTreeTimer = get_tree().create_timer(0.5)
-		#	var transition: Callable = func(): get_tree().change_scene_to_file(win_path)
-		#	timer.timeout.connect(transition)
-		
-func is_met() -> bool:
-	
-	if not target_gear.is_spinning:
-		return false
-	if direction == Direction.CLOCKWISE and target_gear.rpm < 0.0:
-		return false
-	if direction == Direction.COUNTERCLOCKWISE and target_gear.rpm > 0.0:
-		return false
-	
-	var speed: float = absf(target_gear.rpm)
-	match goal:
-		Goal.AT_LEAST_RPM: return speed >= goal_rpm - rpm_tolerance
-		Goal.EXACT_RPM: return absf(speed - goal_rpm) <= rpm_tolerance
-	return true
