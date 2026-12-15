@@ -1,12 +1,16 @@
 [gd_scene format=3 uid="uid://bad87v1fj0abk"]
 
+[ext_resource type="Script" uid="uid://csqmi1y78w6ih" path="res://Scenes/Levels/LevelSignals.gd" id="1_4d3fe"]
 [ext_resource type="PackedScene" uid="uid://wyquptjadbo2" path="res://Scenes/UI Scenes/LevelLayout.tscn" id="1_5jgm0"]
 [ext_resource type="Script" uid="uid://ch64rjki160mb" path="res://Scripts/GearLogics/level_condition.gd" id="1_kri6y"]
 [ext_resource type="Script" uid="uid://bly17yetgy83j" path="res://Scripts/UI Scripts/gear_board.gd" id="3_4d3fe"]
 [ext_resource type="Script" uid="uid://18fa8xg0udt2" path="res://Scripts/GearLogics/starter_gear.gd" id="4_3ipdw"]
 [ext_resource type="Script" uid="uid://baf8lnnwcglxs" path="res://Scripts/GearLogics/gear_object.gd" id="5_8h4de"]
+[ext_resource type="PackedScene" uid="uid://bslnh446hi4lb" path="res://Scenes/UI Scenes/Menus/Transition/SceneTransition.tscn" id="7_3ipdw"]
+[ext_resource type="PackedScene" uid="uid://ct8hoayjc28rk" path="res://Scenes/UI Scenes/Menus/PauseMenu.tscn" id="8_8h4de"]
 
 [node name="Level1" type="Node2D" unique_id=1651300992]
+script = ExtResource("1_4d3fe")
 
 [node name="LevelCondition" type="Node" parent="." unique_id=678171548 node_paths=PackedStringArray("target_gear")]
 script = ExtResource("1_kri6y")
@@ -49,7 +53,6 @@ metadata/_custom_type_script = "uid://bly17yetgy83j"
 [node name="StarterGear" type="Node2D" parent="GearBoard" unique_id=638667661]
 position = Vector2(1013, 622)
 script = ExtResource("4_3ipdw")
-movable = null
 metadata/_custom_type_script = "uid://18fa8xg0udt2"
 
 [node name="TargetGear" type="Node2D" parent="GearBoard" unique_id=648217526]
@@ -58,5 +61,19 @@ script = ExtResource("5_8h4de")
 teeth = 12
 color = Color(0.4058858, 0.27307928, 3.3691526e-07, 1)
 metadata/_custom_type_script = "uid://baf8lnnwcglxs"
+
+[node name="PauseMenu" parent="." unique_id=1841790647 instance=ExtResource("8_8h4de")]
+offset_left = -5.52
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="SceneTransition" parent="." unique_id=2061957532 instance=ExtResource("7_3ipdw")]
+
+[node name="Fade_Timer" type="Timer" parent="SceneTransition" unique_id=1006522864]
+wait_time = 0.3
+one_shot = true
+
+[connection signal="mainMenu" from="PauseMenu" to="." method="_main_menu_emitted"]
+[connection signal="timeout" from="SceneTransition/Fade_Timer" to="." method="_on_fade_timer_timeout"]
 
 [editable path="UI"]

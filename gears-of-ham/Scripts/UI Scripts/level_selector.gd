@@ -8,7 +8,6 @@ var level_path = "res://Scenes/Levels/Level"
 var scene_type = ".tscn"
 var path
 
-
 # list of unlocked levels TODO look into grabbing this from a 
 # stored data location
 var levels_unlocked = [0]

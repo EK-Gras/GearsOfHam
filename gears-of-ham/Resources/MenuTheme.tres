@@ -35,3 +35,4 @@ PanelContainer/styles/panel = ExtResource("1_ruq00")
 RichTextLabel/colors/default_color = Color(1, 1, 1, 1)
 RichTextTitle/base_type = &"RichTextLabel"
 RichTextTitle/font_sizes/normal_font_size = 128
+VBoxContainer/constants/separation = 20
