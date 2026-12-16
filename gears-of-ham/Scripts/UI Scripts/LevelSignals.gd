@@ -35,9 +35,6 @@ func transitionStart():
 func completionTransitionStart():
 	$SceneTransition/Fade_Timer.start()
 	$SceneTransition/AnimationPlayer.play("LevelCompleteOut")
-
-func _on_fade_timer_timeout() -> void:
-	#print("timeout")
 	
 	# check on if loading into level
 func _on_fade_timer_timeout() -> void:
