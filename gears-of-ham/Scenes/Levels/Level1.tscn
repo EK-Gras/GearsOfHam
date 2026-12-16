@@ -13,6 +13,8 @@
 [sub_resource type="Resource" id="Resource_kri6y"]
 script = ExtResource("2_4d3fe")
 target_gear = NodePath("../GearBoard/TargetGear")
+goal = 2
+goal_rpm = 60.0
 metadata/_custom_type_script = "uid://bf38648i2hh4n"
 
 [node name="Level1" type="Node2D" unique_id=1651300992]
@@ -30,16 +32,31 @@ offset_bottom = 1080.0
 
 [node name="InventoryGear" parent="UI/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="0" unique_id=760405114]
 teeth = 8
-count = 3
-
-[node name="InventoryGear2" parent="UI/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="1" unique_id=1599635414]
-teeth = 10
 count = 2
 
+[node name="InventoryGear2" parent="UI/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="1" unique_id=1599635414]
+visible = false
+kind = 1
+teeth = 10
+count = 1
+
 [node name="InventoryGear3" parent="UI/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="2" unique_id=269607932]
+visible = false
 kind = 1
 teeth = 12
 count = 2
+
+[node name="InventoryGear4" parent="UI/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="3" unique_id=548293100]
+visible = false
+
+[node name="GoalLabel" type="RichTextLabel" parent="." unique_id=1687465699]
+offset_left = 1284.0
+offset_top = 528.0
+offset_right = 1396.1
+offset_bottom = 566.0
+theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+text = "GOAL 60 RPM"
+horizontal_alignment = 1
 
 [node name="GearBoard" type="Control" parent="." unique_id=962489420 node_paths=PackedStringArray("inventory")]
 layout_mode = 3
@@ -58,18 +75,16 @@ inventory = NodePath("../UI/Inventory Panel")
 metadata/_custom_type_script = "uid://bly17yetgy83j"
 
 [node name="StarterGear" type="Node2D" parent="GearBoard" unique_id=638667661]
-position = Vector2(1013, 622)
+position = Vector2(1065, 570)
 script = ExtResource("4_3ipdw")
-teeth = 12
-show_rpm = false
+target_rpm = 60.0
+color = Color(0.96862745, 0.5803922, 0.11372549, 1)
 metadata/_custom_type_script = "uid://18fa8xg0udt2"
 
 [node name="TargetGear" type="Node2D" parent="GearBoard" unique_id=648217526]
-position = Vector2(1378, 355)
+position = Vector2(1339, 464)
 script = ExtResource("5_8h4de")
-teeth = 16
-color = Color(0.4058858, 0.27307928, 3.3691526e-07, 1)
-show_rpm = false
+color = Color(0.15294118, 0.6666667, 0.88235295, 1)
 metadata/_custom_type_script = "uid://baf8lnnwcglxs"
 
 [node name="PauseMenu" parent="." unique_id=1841790647 instance=ExtResource("8_8h4de")]
@@ -78,6 +93,9 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 
 [node name="SceneTransition" parent="." unique_id=2061957532 instance=ExtResource("7_3ipdw")]
+
+[node name="LevelCompleteScreen" parent="SceneTransition" index="1" unique_id=1929667571]
+offset_bottom = 1586.0
 
 [node name="Fade_Timer" type="Timer" parent="SceneTransition" unique_id=1006522864]
 wait_time = 0.3

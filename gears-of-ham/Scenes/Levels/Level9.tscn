@@ -10,17 +10,26 @@
 [ext_resource type="PackedScene" uid="uid://ct8hoayjc28rk" path="res://Scenes/UI Scenes/Menus/PauseMenu.tscn" id="8_7qilm"]
 [ext_resource type="PackedScene" uid="uid://bslnh446hi4lb" path="res://Scenes/UI Scenes/Menus/Transition/SceneTransition.tscn" id="9_83nd1"]
 
-[sub_resource type="Resource" id="Resource_kri6y"]
+[sub_resource type="Resource" id="Resource_ca5bt"]
 script = ExtResource("3_5yvxo")
 target_gear = NodePath("../GearBoard/TargetGear")
+goal = 2
+goal_rpm = 30.0
 metadata/_custom_type_script = "uid://bf38648i2hh4n"
 
-[node name="Level1" type="Node2D" unique_id=1651300992]
+[sub_resource type="Resource" id="Resource_wxlcp"]
+script = ExtResource("3_5yvxo")
+target_gear = NodePath("../GearBoard/TargetGear2")
+goal = 2
+goal_rpm = 90.0
+metadata/_custom_type_script = "uid://bf38648i2hh4n"
+
+[node name="Level9" type="Node2D" unique_id=1651300992]
 script = ExtResource("1_fkr78")
 
 [node name="LevelCondition" type="Node" parent="." unique_id=678171548]
 script = ExtResource("2_s7g4t")
-goals = Array[ExtResource("3_5yvxo")]([SubResource("Resource_kri6y")])
+goals = Array[ExtResource("3_5yvxo")]([SubResource("Resource_ca5bt"), SubResource("Resource_wxlcp")])
 win_path = "\"res://Scenes/UI Scenes/Menus/MainMenu.tscn\""
 metadata/_custom_type_script = "uid://ch64rjki160mb"
 
@@ -30,16 +39,43 @@ offset_bottom = 1080.0
 
 [node name="InventoryGear" parent="UI/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="0" unique_id=760405114]
 teeth = 8
-count = 3
+count = 2
 
 [node name="InventoryGear2" parent="UI/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="1" unique_id=1599635414]
-teeth = 10
+teeth = 16
 count = 2
 
 [node name="InventoryGear3" parent="UI/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="2" unique_id=269607932]
 kind = 1
-teeth = 12
+teeth = 16
 count = 2
+
+[node name="InventoryGear4" parent="UI/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="3" unique_id=548293100]
+visible = false
+kind = 1
+count = 1
+
+[node name="LevelLabel" parent="UI/LevelPanel" parent_id_path=PackedInt32Array(1468897536, 1415803866) index="1" unique_id=1103113748]
+text = "Level 9
+"
+
+[node name="GoalLabel" type="RichTextLabel" parent="." unique_id=1770329673]
+offset_left = 772.0
+offset_top = 850.0
+offset_right = 893.0
+offset_bottom = 876.0
+theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+text = "GOAL 30 RPM"
+horizontal_alignment = 1
+
+[node name="GoalLabel2" type="RichTextLabel" parent="." unique_id=738651610]
+offset_left = 1567.0
+offset_top = 826.0
+offset_right = 1689.0
+offset_bottom = 852.0
+theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+text = "GOAL 90 RPM"
+horizontal_alignment = 1
 
 [node name="GearBoard" type="Control" parent="." unique_id=962489420 node_paths=PackedStringArray("inventory")]
 layout_mode = 3
@@ -58,18 +94,26 @@ inventory = NodePath("../UI/Inventory Panel")
 metadata/_custom_type_script = "uid://bly17yetgy83j"
 
 [node name="StarterGear" type="Node2D" parent="GearBoard" unique_id=638667661]
-position = Vector2(1013, 622)
+position = Vector2(823, 326)
 script = ExtResource("6_8nne8")
+target_rpm = 60.0
 teeth = 12
-show_rpm = false
+color = Color(0.96862745, 0.5803922, 0.11372549, 1)
 metadata/_custom_type_script = "uid://18fa8xg0udt2"
 
-[node name="TargetGear" type="Node2D" parent="GearBoard" unique_id=648217526]
-position = Vector2(1378, 355)
+[node name="TargetGear" type="Node2D" parent="GearBoard" unique_id=2067450759]
+position = Vector2(831, 744)
 script = ExtResource("7_71jdt")
-teeth = 16
-color = Color(0.4058858, 0.27307928, 3.3691526e-07, 1)
-show_rpm = false
+teeth = 12
+color = Color(0.15294118, 0.6666667, 0.88235295, 1)
+show_teethnum = false
+metadata/_custom_type_script = "uid://baf8lnnwcglxs"
+
+[node name="TargetGear2" type="Node2D" parent="GearBoard" unique_id=648217526]
+position = Vector2(1626, 758)
+script = ExtResource("7_71jdt")
+color = Color(0.15294118, 0.6666667, 0.88235295, 1)
+show_teethnum = false
 metadata/_custom_type_script = "uid://baf8lnnwcglxs"
 
 [node name="PauseMenu" parent="." unique_id=1841790647 instance=ExtResource("8_7qilm")]
