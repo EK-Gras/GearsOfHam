@@ -10,8 +10,8 @@ const BAND_GAP: float = 4.0
 const BAND_RADIUS: float = 16.0
 const ARC_STEPS: int = 32
 
-const BELT_COLOR := Color(0.6, 0.5, 0.5)
-const BELT_INNER := Color(0.3, 0.3, 0.3)
+const BELT_COLOR := Color(0.297, 0.127, 0.0, 1.0)
+const BELT_INNER := Color(1.0, 0.02, 0.0, 1.0)
 const JAM_COLOR := Color(0.5, 0.1, 0.1)
 
 @export var gear_a: Gear:

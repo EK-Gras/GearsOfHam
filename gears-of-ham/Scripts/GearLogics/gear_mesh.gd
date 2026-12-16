@@ -1,6 +1,6 @@
 class_name GearMesh extends DriveLink
 
-const TOLERANCE: float = 3.0
+const TOLERANCE: float = 10.0
 
 static func can_mesh(first: Gear, second: Gear) -> bool:
 	var ideal: float = first.get_pitch_radius() + second.get_pitch_radius()

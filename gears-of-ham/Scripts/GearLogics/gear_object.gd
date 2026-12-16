@@ -16,6 +16,7 @@ const JAM_COLOR := Color(0.2, 0.05, 0.05)
 		queue_redraw()
 
 @export var show_rpm: bool = true
+@export var show_teethnum: bool = true
 @export_tool_button("Snap to neighbors") var snap_action: Callable = _snap_in_editor
 
 var source: StarterGear = null
@@ -92,3 +93,9 @@ func _draw() -> void:
 		var font: Font = ThemeDB.fallback_font
 		draw_string_outline(font, Vector2(-40, 30), "%.1f" % rpm, HORIZONTAL_ALIGNMENT_CENTER, 80.0, 16, 4, Color.BLACK)
 		draw_string(font, Vector2(-40, 30), "%.1f" % rpm, HORIZONTAL_ALIGNMENT_CENTER, 80.0, 16, Color.WHITE)
+		
+	if show_rpm and not Engine.is_editor_hint():
+		draw_set_transform(Vector2.ZERO, -rotation) # Undo gear rotation so text is consistent
+		var font: Font = ThemeDB.fallback_font
+		draw_string_outline(font, Vector2(-40, -20), "%d teeth" % teeth, HORIZONTAL_ALIGNMENT_CENTER, 80.0, 16, 4, Color.BLACK)
+		draw_string(font, Vector2(-40, -20), "%d teeth" % teeth, HORIZONTAL_ALIGNMENT_CENTER, 80.0, 16, Color.WHITE)

@@ -45,7 +45,7 @@ autowrap_mode = 0
 layout_mode = 2
 theme_override_constants/h_separation = 20
 theme_override_constants/v_separation = 20
-columns = 6
+columns = 5
 
 [node name="Level 1" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=2020371549]
 layout_mode = 2
@@ -57,63 +57,54 @@ text = "1"
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-disabled = true
 text = "2"
 
 [node name="Level 3" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=610885976]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-disabled = true
 text = "3"
 
 [node name="Level 4" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=196873513]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-disabled = true
 text = "4"
 
 [node name="Level 5" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=971321662]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-disabled = true
 text = "5"
 
 [node name="Level 6" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=519784555]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-disabled = true
 text = "6"
 
 [node name="Level 7" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=1372202969]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-disabled = true
 text = "7"
 
 [node name="Level 8" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=881714024]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-disabled = true
 text = "8"
 
 [node name="Level 9" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=940971576]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-disabled = true
 text = "9"
 
 [node name="Level 10" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=866481630]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-disabled = true
 text = "10"
 
 [node name="Level 11" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=440983400]
@@ -130,6 +121,27 @@ size_flags_vertical = 3
 disabled = true
 text = "12"
 
+[node name="Level 13" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=546796996]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+disabled = true
+text = "13"
+
+[node name="Level 14" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=222978919]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+disabled = true
+text = "14"
+
+[node name="Level 15" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=12332195]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+disabled = true
+text = "15"
+
 [node name="Back" type="Button" parent="Manager/PanelContainer/VBoxContainer" unique_id=827011405]
 custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
@@ -138,6 +150,7 @@ size_flags_vertical = 0
 text = "Back"
 
 [node name="SceneTransition" parent="." unique_id=2061957532 instance=ExtResource("3_7i7v6")]
+visible = false
 
 [node name="Fade_Timer" type="Timer" parent="SceneTransition" unique_id=1407764905]
 wait_time = 0.3

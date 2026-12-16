@@ -10,17 +10,26 @@
 [ext_resource type="PackedScene" uid="uid://ct8hoayjc28rk" path="res://Scenes/UI Scenes/Menus/PauseMenu.tscn" id="8_7ssh6"]
 [ext_resource type="PackedScene" uid="uid://bslnh446hi4lb" path="res://Scenes/UI Scenes/Menus/Transition/SceneTransition.tscn" id="9_brlfv"]
 
-[sub_resource type="Resource" id="Resource_kri6y"]
+[sub_resource type="Resource" id="Resource_ca5bt"]
 script = ExtResource("3_dmqa6")
 target_gear = NodePath("../GearBoard/TargetGear")
+goal = 2
+goal_rpm = 120.0
 metadata/_custom_type_script = "uid://bf38648i2hh4n"
 
-[node name="Level1" type="Node2D" unique_id=1651300992]
+[sub_resource type="Resource" id="Resource_wxlcp"]
+script = ExtResource("3_dmqa6")
+target_gear = NodePath("../GearBoard/TargetGear2")
+goal = 2
+goal_rpm = 135.0
+metadata/_custom_type_script = "uid://bf38648i2hh4n"
+
+[node name="Level10" type="Node2D" unique_id=1651300992]
 script = ExtResource("1_2vii5")
 
 [node name="LevelCondition" type="Node" parent="." unique_id=678171548]
 script = ExtResource("2_qq02n")
-goals = Array[ExtResource("3_dmqa6")]([SubResource("Resource_kri6y")])
+goals = Array[ExtResource("3_dmqa6")]([SubResource("Resource_ca5bt"), SubResource("Resource_wxlcp")])
 win_path = "\"res://Scenes/UI Scenes/Menus/MainMenu.tscn\""
 metadata/_custom_type_script = "uid://ch64rjki160mb"
 
@@ -33,13 +42,37 @@ teeth = 8
 count = 3
 
 [node name="InventoryGear2" parent="UI/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="1" unique_id=1599635414]
-teeth = 10
+teeth = 12
 count = 2
 
 [node name="InventoryGear3" parent="UI/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="2" unique_id=269607932]
+teeth = 16
+count = 1
+
+[node name="InventoryGear4" parent="UI/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="3" unique_id=548293100]
 kind = 1
-teeth = 12
-count = 2
+count = 3
+
+[node name="LevelLabel" parent="UI/LevelPanel" parent_id_path=PackedInt32Array(1468897536, 1415803866) index="1" unique_id=1103113748]
+text = "Level 10"
+
+[node name="GoalLabel" type="RichTextLabel" parent="." unique_id=1770329673]
+offset_left = 778.0
+offset_top = 398.0
+offset_right = 899.0
+offset_bottom = 422.0
+theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+text = "GOAL 120 RPM"
+horizontal_alignment = 1
+
+[node name="GoalLabel2" type="RichTextLabel" parent="." unique_id=738651610]
+offset_left = 1594.0
+offset_top = 352.0
+offset_right = 1719.0
+offset_bottom = 378.0
+theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+text = "GOAL 135 RPM"
+horizontal_alignment = 1
 
 [node name="GearBoard" type="Control" parent="." unique_id=962489420 node_paths=PackedStringArray("inventory")]
 layout_mode = 3
@@ -58,18 +91,26 @@ inventory = NodePath("../UI/Inventory Panel")
 metadata/_custom_type_script = "uid://bly17yetgy83j"
 
 [node name="StarterGear" type="Node2D" parent="GearBoard" unique_id=638667661]
-position = Vector2(1013, 622)
+position = Vector2(1654, 742)
 script = ExtResource("6_nqddg")
+target_rpm = 60.0
 teeth = 12
-show_rpm = false
+color = Color(0.96862745, 0.5803922, 0.11372549, 1)
 metadata/_custom_type_script = "uid://18fa8xg0udt2"
 
-[node name="TargetGear" type="Node2D" parent="GearBoard" unique_id=648217526]
-position = Vector2(1378, 355)
+[node name="TargetGear" type="Node2D" parent="GearBoard" unique_id=2067450759]
+position = Vector2(837, 296)
 script = ExtResource("7_a8toe")
-teeth = 16
-color = Color(0.4058858, 0.27307928, 3.3691526e-07, 1)
-show_rpm = false
+teeth = 12
+color = Color(0.15294118, 0.6666667, 0.88235295, 1)
+show_teethnum = false
+metadata/_custom_type_script = "uid://baf8lnnwcglxs"
+
+[node name="TargetGear2" type="Node2D" parent="GearBoard" unique_id=648217526]
+position = Vector2(1656, 270)
+script = ExtResource("7_a8toe")
+color = Color(0.15294118, 0.6666667, 0.88235295, 1)
+show_teethnum = false
 metadata/_custom_type_script = "uid://baf8lnnwcglxs"
 
 [node name="PauseMenu" parent="." unique_id=1841790647 instance=ExtResource("8_7ssh6")]
@@ -78,6 +119,9 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 
 [node name="SceneTransition" parent="." unique_id=2061957532 instance=ExtResource("9_brlfv")]
+
+[node name="LevelCompleteScreen" parent="SceneTransition" index="1" unique_id=1929667571]
+offset_bottom = 1586.0
 
 [node name="Fade_Timer" type="Timer" parent="SceneTransition" unique_id=1006522864]
 wait_time = 0.3
