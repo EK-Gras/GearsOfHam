@@ -12,3 +12,5 @@ func _ready() -> void:
 
 func _on_button_pressed(scene) -> void:
 	completionSceneChanged.emit(scene)
+	print(scene)
+	print("completion pressed")

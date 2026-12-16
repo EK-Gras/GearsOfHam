@@ -12,26 +12,31 @@ func _ready():
 	# make sure ui contents are hidden
 	for child in get_children():
 		child.hide()
+	hide()
 
 func _input(event):
 	if event.is_action_pressed("Pause"): 
-		#print("escape pressed")
+		print("escape pressed")
+		print(paused)
 		if not paused:
 			pause()
 		else:
 			unpause()
+		
 
 func pause():
-	pause_container.show()
 	paused = not paused
-		
+	show()
+	pause_container.show()
+
 func unpause():
+	paused = not paused
+	hide()
 	for child in get_children():
 		child.hide()
 
 func _on_resume_pressed() -> void:
 	unpause()
-	paused = not paused
 
 func _on_options_pressed() -> void:
 	options_container.show()
