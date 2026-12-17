@@ -63,31 +63,40 @@ count = 4
 [node name="LevelLabel" parent="UI/LevelPanel" parent_id_path=PackedInt32Array(1468897536, 1415803866) index="1" unique_id=1103113748]
 text = "Level 6"
 
-[node name="GoalLabel" type="RichTextLabel" parent="." unique_id=1770329673]
-offset_left = 718.0
+[node name="GoalLabel" type="RichTextLabel" parent="." unique_id=465137283]
+offset_left = 653.25
 offset_top = 372.0
-offset_right = 830.0
-offset_bottom = 400.0
+offset_right = 893.25
+offset_bottom = 507.0
 theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
-text = "GOAL 60 RPM"
+theme_override_font_sizes/normal_font_size = 32
+text = "GOAL 40 RPM"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
 
-[node name="GoalLabel2" type="RichTextLabel" parent="." unique_id=738651610]
-offset_left = 1689.0
+[node name="GoalLabel2" type="RichTextLabel" parent="." unique_id=291108345]
+offset_left = 1637.035
 offset_top = 628.0
-offset_right = 1821.3196
-offset_bottom = 654.0
+offset_right = 1877.035
+offset_bottom = 718.0
 theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
 text = "GOAL 80 RPM"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
 
-[node name="GoalLabel3" type="RichTextLabel" parent="." unique_id=1758142141]
-offset_left = 702.0
+[node name="GoalLabel3" type="RichTextLabel" parent="." unique_id=241469823]
+offset_left = 659.94
 offset_top = 901.0
-offset_right = 847.0
-offset_bottom = 930.7946
+offset_right = 899.94
+offset_bottom = 991.0
 theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
 text = "GOAL 120 RPM"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
 
 [node name="GearBoard" type="Control" parent="." unique_id=962489420 node_paths=PackedStringArray("inventory")]

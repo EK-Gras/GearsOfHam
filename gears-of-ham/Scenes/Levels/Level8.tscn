@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dc8dh6qavltgl"]
+[gd_scene format=3 uid="uid://r87dxwdn2qua"]
 
 [ext_resource type="Script" uid="uid://csqmi1y78w6ih" path="res://Scripts/UI Scripts/LevelSignals.gd" id="1_a3hxy"]
 [ext_resource type="Script" uid="uid://ch64rjki160mb" path="res://Scripts/GearLogics/level_condition.gd" id="2_6ti5a"]
@@ -57,22 +57,28 @@ count = 1
 text = "Level 8
 "
 
-[node name="GoalLabel" type="RichTextLabel" parent="." unique_id=1770329673]
-offset_left = 980.0
+[node name="GoalLabel" type="RichTextLabel" parent="." unique_id=1795398678]
+offset_left = 924.0
 offset_top = 654.0
-offset_right = 1102.0
-offset_bottom = 680.0
+offset_right = 1163.9998
+offset_bottom = 789.0
 theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
 text = "GOAL 20 RPM"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
 
-[node name="GoalLabel2" type="RichTextLabel" parent="." unique_id=738651610]
-offset_left = 1377.0
+[node name="GoalLabel2" type="RichTextLabel" parent="." unique_id=664811878]
+offset_left = 1317.96
 offset_top = 721.0
-offset_right = 1501.0
-offset_bottom = 746.0
+offset_right = 1557.96
+offset_bottom = 811.0
 theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
 text = "GOAL 30 RPM"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
 
 [node name="GearBoard" type="Control" parent="." unique_id=962489420 node_paths=PackedStringArray("inventory")]

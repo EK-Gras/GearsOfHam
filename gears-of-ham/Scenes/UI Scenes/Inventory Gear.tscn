@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dh2gmsyn1j8mh"]
 
+[ext_resource type="Theme" uid="uid://58elhy7huw0d" path="res://Resources/MenuTheme.tres" id="1_dk5jh"]
 [ext_resource type="Script" uid="uid://dq4tev78llqvj" path="res://Scripts/UI Scripts/InventoryGearButton.gd" id="1_pxru0"]
 
 [node name="Control" type="PanelContainer" unique_id=548293100]
@@ -12,6 +13,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme = ExtResource("1_dk5jh")
 script = ExtResource("1_pxru0")
 teeth = 0
 count = 0
@@ -19,13 +21,10 @@ count = 0
 [node name="OutwardContainer" type="MarginContainer" parent="." unique_id=312110557]
 custom_minimum_size = Vector2(160, 160)
 layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
 
 [node name="Button" type="Button" parent="OutwardContainer" unique_id=36687312]
 layout_mode = 2
+disabled = true
 
 [node name="MarginContainer" type="MarginContainer" parent="OutwardContainer" unique_id=1786552297]
 layout_mode = 2
@@ -54,6 +53,8 @@ layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 text = "x0"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 2
 vertical_alignment = 2
 

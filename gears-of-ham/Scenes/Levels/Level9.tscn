@@ -59,22 +59,28 @@ count = 1
 text = "Level 9
 "
 
-[node name="GoalLabel" type="RichTextLabel" parent="." unique_id=1770329673]
-offset_left = 772.0
+[node name="GoalLabel" type="RichTextLabel" parent="." unique_id=2044439065]
+offset_left = 714.305
 offset_top = 850.0
-offset_right = 893.0
-offset_bottom = 876.0
+offset_right = 954.305
+offset_bottom = 940.0
 theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
 text = "GOAL 30 RPM"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
 
-[node name="GoalLabel2" type="RichTextLabel" parent="." unique_id=738651610]
-offset_left = 1567.0
+[node name="GoalLabel2" type="RichTextLabel" parent="." unique_id=1141784297]
+offset_left = 1508.725
 offset_top = 826.0
-offset_right = 1689.0
-offset_bottom = 852.0
+offset_right = 1748.725
+offset_bottom = 916.0
 theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
 text = "GOAL 90 RPM"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
 
 [node name="GearBoard" type="Control" parent="." unique_id=962489420 node_paths=PackedStringArray("inventory")]

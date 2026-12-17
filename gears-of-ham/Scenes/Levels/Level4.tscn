@@ -49,13 +49,16 @@ visible = false
 [node name="LevelLabel" parent="UI/LevelPanel" parent_id_path=PackedInt32Array(1468897536, 1415803866) index="1" unique_id=1103113748]
 text = "Level 4"
 
-[node name="GoalLabel" type="RichTextLabel" parent="." unique_id=523883566]
-offset_left = 862.0
+[node name="GoalLabel" type="RichTextLabel" parent="." unique_id=1007653219]
+offset_left = 809.33
 offset_top = 754.0
-offset_right = 997.0
-offset_bottom = 792.0
+offset_right = 1049.3309
+offset_bottom = 844.0
 theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
-text = "GOAL 480  RPM"
+theme_override_font_sizes/normal_font_size = 32
+text = "GOAL 480 RPM"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
 
 [node name="GearBoard" type="Control" parent="." unique_id=962489420 node_paths=PackedStringArray("inventory")]

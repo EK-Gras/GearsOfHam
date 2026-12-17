@@ -50,12 +50,15 @@ count = 2
 visible = false
 
 [node name="GoalLabel" type="RichTextLabel" parent="." unique_id=1687465699]
-offset_left = 1284.0
+offset_left = 1224.0
 offset_top = 528.0
-offset_right = 1396.1
-offset_bottom = 566.0
+offset_right = 1448.0
+offset_bottom = 618.0
 theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
 text = "GOAL 60 RPM"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
 
 [node name="GearBoard" type="Control" parent="." unique_id=962489420 node_paths=PackedStringArray("inventory")]

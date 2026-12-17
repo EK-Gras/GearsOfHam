@@ -73,6 +73,11 @@ func _draw() -> void:
 	var outer: float = get_pitch_radius() + TOOTH_HEIGHT
 	var inner: float = get_pitch_radius() - TOOTH_HEIGHT
 	var points := PackedVector2Array()
+	var font_size = 32
+	var text_pos_offset_top = Vector2(-80, 30)
+	var text_pos_offset_bot =Vector2(-80, -20)
+	var text_box_width = 160.0
+	var size = 4
 	
 	for i in teeth:
 		
@@ -91,11 +96,11 @@ func _draw() -> void:
 	if show_rpm and not Engine.is_editor_hint():
 		draw_set_transform(Vector2.ZERO, -rotation) # Undo gear rotation so text is consistent
 		var font: Font = ThemeDB.fallback_font
-		draw_string_outline(font, Vector2(-40, 30), "%.1f" % rpm, HORIZONTAL_ALIGNMENT_CENTER, 80.0, 16, 4, Color.BLACK)
-		draw_string(font, Vector2(-40, 30), "%.1f" % rpm, HORIZONTAL_ALIGNMENT_CENTER, 80.0, 16, Color.WHITE)
+		draw_string_outline(font, text_pos_offset_top, "%.1f" % rpm, HORIZONTAL_ALIGNMENT_CENTER, text_box_width, font_size, size, Color.BLACK)
+		draw_string(font, text_pos_offset_top, "%.1f" % rpm, HORIZONTAL_ALIGNMENT_CENTER, text_box_width, font_size, Color.WHITE)
 		
 	if show_rpm and not Engine.is_editor_hint():
 		draw_set_transform(Vector2.ZERO, -rotation) # Undo gear rotation so text is consistent
 		var font: Font = ThemeDB.fallback_font
-		draw_string_outline(font, Vector2(-40, -20), "%d teeth" % teeth, HORIZONTAL_ALIGNMENT_CENTER, 80.0, 16, 4, Color.BLACK)
-		draw_string(font, Vector2(-40, -20), "%d teeth" % teeth, HORIZONTAL_ALIGNMENT_CENTER, 80.0, 16, Color.WHITE)
+		draw_string_outline(font, text_pos_offset_bot, "%d teeth" % teeth, HORIZONTAL_ALIGNMENT_CENTER, text_box_width, font_size, size, Color.BLACK)
+		draw_string(font, text_pos_offset_bot, "%d teeth" % teeth, HORIZONTAL_ALIGNMENT_CENTER, text_box_width, font_size, Color.WHITE)

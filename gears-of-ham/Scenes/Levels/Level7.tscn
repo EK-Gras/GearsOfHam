@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://r87dxwdn2qua"]
+[gd_scene format=3 uid="uid://dc8dh6qavltgl"]
 
 [ext_resource type="Script" uid="uid://csqmi1y78w6ih" path="res://Scripts/UI Scripts/LevelSignals.gd" id="1_6lk1x"]
 [ext_resource type="Script" uid="uid://ch64rjki160mb" path="res://Scripts/GearLogics/level_condition.gd" id="2_tcs12"]
@@ -66,31 +66,40 @@ count = 4
 text = "Level 7
 "
 
-[node name="GoalLabel" type="RichTextLabel" parent="." unique_id=1770329673]
-offset_left = 938.0
+[node name="GoalLabel" type="RichTextLabel" parent="." unique_id=1225821299]
+offset_left = 884.175
 offset_top = 537.0
-offset_right = 1068.0
-offset_bottom = 562.0
+offset_right = 1124.1749
+offset_bottom = 627.0
 theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
 text = "GOAL 60 RPM"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
 
-[node name="GoalLabel2" type="RichTextLabel" parent="." unique_id=738651610]
-offset_left = 1210.0
+[node name="GoalLabel2" type="RichTextLabel" parent="." unique_id=1823845913]
+offset_left = 1153.0
 offset_top = 831.0
-offset_right = 1335.3196
-offset_bottom = 857.0
+offset_right = 1393.0
+offset_bottom = 876.0
 theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
 text = "GOAL 40 RPM"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
 
-[node name="GoalLabel3" type="RichTextLabel" parent="." unique_id=1758142141]
-offset_left = 1500.0
+[node name="GoalLabel3" type="RichTextLabel" parent="." unique_id=97872336]
+offset_left = 1440.355
 offset_top = 534.0
-offset_right = 1615.0
-offset_bottom = 560.0
+offset_right = 1680.355
+offset_bottom = 624.0
 theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
 text = "GOAL 30 RPM"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
 
 [node name="GearBoard" type="Control" parent="." unique_id=962489420 node_paths=PackedStringArray("inventory")]
