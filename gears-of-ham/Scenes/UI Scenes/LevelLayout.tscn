@@ -1,6 +1,147 @@
 [gd_scene format=3 uid="uid://wyquptjadbo2"]
 
+[ext_resource type="Theme" uid="uid://58elhy7huw0d" path="res://Resources/MenuTheme.tres" id="1_7r0sg"]
 [ext_resource type="PackedScene" uid="uid://dh2gmsyn1j8mh" path="res://Scenes/UI Scenes/Inventory Gear.tscn" id="1_p8kwh"]
+[ext_resource type="Script" uid="uid://cmq1hcmajnhcp" path="res://Scripts/UI Scripts/level_layout.gd" id="1_qq6tr"]
+[ext_resource type="Texture2D" uid="uid://bkk0irqdmw7kw" path="res://icon.svg" id="3_2hvmx"]
+
+[sub_resource type="Animation" id="Animation_2hvmx"]
+resource_name = "LevelComplete"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EverythingElse/Inventory Panel:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EverythingElse/BestPanel:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 152), Vector2(0, 400)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EverythingElse/StarAward:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.33333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EverythingElse/ClearedText:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.33333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_ovdsy"]
+resource_name = "LevelCompleteTransition"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EverythingElse:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-600, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_87mv4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EverythingElse/Inventory Panel:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EverythingElse/BestPanel:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 152)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EverythingElse/StarAward:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EverythingElse/ClearedText:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EverythingElse:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_87mv4"]
+_data = {
+&"LevelComplete": SubResource("Animation_2hvmx"),
+&"LevelCompleteTransition": SubResource("Animation_ovdsy"),
+&"RESET": SubResource("Animation_87mv4")
+}
 
 [node name="LevelLayout" type="Control" unique_id=1468897536]
 layout_mode = 3
@@ -9,67 +150,209 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_qq6tr")
+level_number = 1
+prev_best_gears = 4
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1537980493]
+[node name="Background" type="ColorRect" parent="." unique_id=1537980493]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
 
-[node name="InventoryBackground" type="MarginContainer" parent="." unique_id=1567595252]
+[node name="EverythingElse" type="Control" parent="." unique_id=751372118]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="InventoryBackground" type="MarginContainer" parent="EverythingElse" unique_id=1567595252]
 layout_mode = 0
 offset_right = 520.0
 offset_bottom = 1080.0
+theme = ExtResource("1_7r0sg")
 theme_override_constants/margin_left = 60
-theme_override_constants/margin_top = 160
+theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 60
-theme_override_constants/margin_bottom = 60
+theme_override_constants/margin_bottom = 0
 
-[node name="Background" type="ColorRect" parent="InventoryBackground" unique_id=232998962]
+[node name="Background" type="ColorRect" parent="EverythingElse/InventoryBackground" unique_id=232998962]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
-color = Color(0.8745098, 0.8745098, 0.8745098, 0.5686275)
+color = Color(0, 0.44313726, 0.7372549, 1)
 
-[node name="Inventory Panel" type="VBoxContainer" parent="." unique_id=1506134905]
+[node name="LevelTitlePanel" type="MarginContainer" parent="EverythingElse" unique_id=1873079441]
+layout_mode = 0
+offset_top = 24.0
+offset_right = 520.0
+offset_bottom = 136.0
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 0
+
+[node name="Background" type="ColorRect" parent="EverythingElse/LevelTitlePanel" unique_id=1800358069]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+color = Color(0.63529414, 1, 0.92156863, 1)
+
+[node name="LevelNumber" type="RichTextLabel" parent="EverythingElse/LevelTitlePanel/Background" unique_id=1073483856]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -56.0
+offset_right = 200.0
+offset_bottom = 56.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_7r0sg")
+text = "Level 1"
+fit_content = true
+scroll_active = false
+
+[node name="LevelTitle" type="RichTextLabel" parent="EverythingElse/LevelTitlePanel/Background" unique_id=1243269598]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -56.0
+offset_right = 200.0
+offset_bottom = 56.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_7r0sg")
+theme_override_font_sizes/normal_font_size = 20
+text = "\"Transmission\""
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+
+[node name="BestPanel" type="MarginContainer" parent="EverythingElse" unique_id=1815947394]
+layout_mode = 0
+offset_top = 152.0
+offset_right = 520.0
+offset_bottom = 191.99985
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 0
+
+[node name="Background" type="ColorRect" parent="EverythingElse/BestPanel" unique_id=774837879]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+color = Color(0.96862745, 0.5764706, 0.11764706, 1)
+
+[node name="PrevBest" type="RichTextLabel" parent="EverythingElse/BestPanel/Background" unique_id=947214195]
+layout_mode = 0
+offset_right = 396.0
+offset_bottom = 40.0
+theme = ExtResource("1_7r0sg")
+theme_override_font_sizes/normal_font_size = 20
+text = "PREV. BEST:					4 GEARS"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+
+[node name="StarPlaceholder" type="TextureRect" parent="EverythingElse/BestPanel/Background" unique_id=1071294877]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = -16.0
+offset_right = -4.0
+offset_bottom = 16.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("3_2hvmx")
+expand_mode = 1
+
+[node name="StarAward" type="MarginContainer" parent="EverythingElse" unique_id=1506306095]
+visible = false
+layout_mode = 0
+offset_top = 280.0
+offset_right = 520.0
+offset_bottom = 384.0
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 0
+
+[node name="Background" type="ColorRect" parent="EverythingElse/StarAward" unique_id=1633466417]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+color = Color(0.92941177, 0.11764706, 0.4745098, 1)
+
+[node name="PrevBest" type="RichTextLabel" parent="EverythingElse/StarAward/Background" unique_id=766394991]
+layout_mode = 0
+offset_right = 396.0
+offset_bottom = 104.0
+theme = ExtResource("1_7r0sg")
+theme_override_font_sizes/normal_font_size = 30
+text = "USING: 	2 GEARS"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+
+[node name="StarPlaceholder" type="TextureRect" parent="EverythingElse/StarAward/Background" unique_id=1236396601]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -76.0
+offset_top = -28.0
+offset_right = -12.0
+offset_bottom = 32.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("3_2hvmx")
+expand_mode = 1
+
+[node name="ClearedText" type="RichTextLabel" parent="EverythingElse" unique_id=1470072588]
+visible = false
+layout_mode = 0
+offset_left = 8.000001
+offset_top = 192.0
+offset_right = 496.0
+offset_bottom = 320.0
+rotation = -0.14934614
+theme = ExtResource("1_7r0sg")
+theme_override_font_sizes/normal_font_size = 80
+text = "CLEARED!"
+fit_content = true
+scroll_active = false
+
+[node name="Inventory Panel" type="VBoxContainer" parent="EverythingElse" unique_id=1506134905]
 layout_mode = 0
 offset_left = 62.0
-offset_top = 191.0
+offset_top = 232.0
 offset_right = 448.0
 offset_bottom = 975.0
 theme_override_constants/separation = 48
 
-[node name="InventoryGear" parent="Inventory Panel" unique_id=760405114 instance=ExtResource("1_p8kwh")]
+[node name="InventoryGear" parent="EverythingElse/Inventory Panel" unique_id=760405114 instance=ExtResource("1_p8kwh")]
 layout_mode = 2
 
-[node name="InventoryGear2" parent="Inventory Panel" unique_id=1599635414 instance=ExtResource("1_p8kwh")]
+[node name="InventoryGear2" parent="EverythingElse/Inventory Panel" unique_id=1599635414 instance=ExtResource("1_p8kwh")]
 layout_mode = 2
 
-[node name="InventoryGear3" parent="Inventory Panel" unique_id=269607932 instance=ExtResource("1_p8kwh")]
+[node name="InventoryGear3" parent="EverythingElse/Inventory Panel" unique_id=269607932 instance=ExtResource("1_p8kwh")]
 layout_mode = 2
 
-[node name="InventoryGear4" parent="Inventory Panel" unique_id=548293100 instance=ExtResource("1_p8kwh")]
+[node name="InventoryGear4" parent="EverythingElse/Inventory Panel" unique_id=548293100 instance=ExtResource("1_p8kwh")]
 layout_mode = 2
 
-[node name="LevelPanel" type="MarginContainer" parent="." unique_id=1415803866]
-layout_mode = 0
-offset_right = 640.0
-offset_bottom = 160.0
-theme_override_constants/margin_left = 60
-theme_override_constants/margin_top = 30
-theme_override_constants/margin_right = 60
-theme_override_constants/margin_bottom = 30
-
-[node name="Background2" type="ColorRect" parent="LevelPanel" unique_id=581310651]
-custom_minimum_size = Vector2(0, 100)
-layout_mode = 2
-color = Color(0.8745098, 0.8745098, 0.8745098, 0.5686275)
-
-[node name="LevelLabel" type="RichTextLabel" parent="LevelPanel" unique_id=1103113748]
-layout_mode = 2
-theme_override_font_sizes/normal_font_size = 80
-text = "Level 1"
-scroll_active = false
-vertical_alignment = 1
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=223553844]
+libraries/ = SubResource("AnimationLibrary_87mv4")

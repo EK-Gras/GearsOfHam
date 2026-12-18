@@ -2,10 +2,10 @@
 
 [ext_resource type="Theme" uid="uid://58elhy7huw0d" path="res://Resources/MenuTheme.tres" id="1_kuxk1"]
 [ext_resource type="Script" uid="uid://bbddujaqflkal" path="res://Scripts/UI Scripts/pause_menu.gd" id="2_2wcqj"]
-[ext_resource type="PackedScene" uid="uid://1lfvkx7ke4ho" path="res://Scenes/UI Scenes/Menus/AudioOptions.tscn" id="3_8kucd"]
-[ext_resource type="PackedScene" uid="uid://q0hdtgyopngh" path="res://Scenes/UI Scenes/Menus/GraphicsOptions.tscn" id="4_7dce2"]
+[ext_resource type="PackedScene" uid="uid://jjvta4j4ou8w" path="res://Scenes/UI Scenes/Menus/OptionsMenu.tscn" id="3_8kucd"]
 
 [node name="PauseMenu" type="Control" unique_id=1841790647]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,104 +15,70 @@ grow_vertical = 2
 theme = ExtResource("1_kuxk1")
 script = ExtResource("2_2wcqj")
 
-[node name="PauseContainer" type="PanelContainer" parent="." unique_id=1804282338]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Background" type="ColorRect" parent="." unique_id=1849999069]
+layout_mode = 0
+offset_right = 728.0
+offset_bottom = 1080.0
+color = Color(0.63529414, 1, 0.92156863, 1)
+
+[node name="Shade" type="ColorRect" parent="." unique_id=2119317586]
+layout_mode = 0
+offset_left = 728.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.2784314, 0.2784314, 0.2784314, 0.7921569)
+
+[node name="PauseContainer" type="MarginContainer" parent="." unique_id=1391304460]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+theme_override_constants/margin_left = 40
 
 [node name="PauseVbox" type="VBoxContainer" parent="PauseContainer" unique_id=1674054054]
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 0
 size_flags_vertical = 4
+theme_override_constants/separation = 50
 
 [node name="Title" type="RichTextLabel" parent="PauseContainer/PauseVbox" unique_id=473977068]
 layout_mode = 2
 theme_type_variation = &"RichTextTitle"
-theme_override_font_sizes/normal_font_size = 200
+theme_override_font_sizes/normal_font_size = 150
 text = "Paused"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0
 
 [node name="Resume" type="Button" parent="PauseContainer/PauseVbox" unique_id=521540766]
-custom_minimum_size = Vector2(300, 100)
+custom_minimum_size = Vector2(800, 90)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 text = "Resume"
 
 [node name="Options" type="Button" parent="PauseContainer/PauseVbox" unique_id=1150321016]
-custom_minimum_size = Vector2(300, 100)
+custom_minimum_size = Vector2(800, 90)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 text = "Options"
 
 [node name="Main Menu" type="Button" parent="PauseContainer/PauseVbox" unique_id=93193001]
-custom_minimum_size = Vector2(300, 100)
+custom_minimum_size = Vector2(800, 90)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 text = "Main Menu"
 
-[node name="OptionsContainer" type="PanelContainer" parent="." unique_id=2144935585]
+[node name="OptionsMenu" parent="." unique_id=1005753432 instance=ExtResource("3_8kucd")]
 visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="OptionsVbox" type="VBoxContainer" parent="OptionsContainer" unique_id=1005114037]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="Title" type="RichTextLabel" parent="OptionsContainer/OptionsVbox" unique_id=493197488]
-layout_mode = 2
-theme_type_variation = &"RichTextTitle"
-theme_override_font_sizes/normal_font_size = 200
-text = "Options"
-fit_content = true
-scroll_active = false
-autowrap_mode = 0
-
-[node name="Audio" type="Button" parent="OptionsContainer/OptionsVbox" unique_id=1645803569]
-custom_minimum_size = Vector2(300, 100)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-text = "Audio"
-
-[node name="Graphics" type="Button" parent="OptionsContainer/OptionsVbox" unique_id=1216949733]
-custom_minimum_size = Vector2(300, 100)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-text = "Graphics"
-
-[node name="Back" type="Button" parent="OptionsContainer/OptionsVbox" unique_id=672552866]
-custom_minimum_size = Vector2(300, 100)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-text = "Back"
-
-[node name="AudioOptions" parent="OptionsContainer" unique_id=1447089025 instance=ExtResource("3_8kucd")]
-visible = false
-layout_mode = 2
-
-[node name="GraphicsOptions" parent="OptionsContainer" unique_id=285660981 instance=ExtResource("4_7dce2")]
-visible = false
-layout_mode = 2
+script = null
 
 [connection signal="pressed" from="PauseContainer/PauseVbox/Resume" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="PauseContainer/PauseVbox/Options" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="PauseContainer/PauseVbox/Main Menu" to="." method="_on_main_menu_pressed"]
-[connection signal="pressed" from="OptionsContainer/OptionsVbox/Audio" to="." method="_on_audio_pressed"]
-[connection signal="pressed" from="OptionsContainer/OptionsVbox/Graphics" to="." method="_on_graphics_pressed"]
-[connection signal="pressed" from="OptionsContainer/OptionsVbox/Back" to="." method="_on_back_pressed"]
+[connection signal="value_changed" from="OptionsMenu/Manager/PanelContainer/VBoxContainer/MasterSlider" to="." method="_on_master_volume_value_changed"]
+[connection signal="value_changed" from="OptionsMenu/Manager/PanelContainer/VBoxContainer/Tolerance" to="." method="_on_tolerance_value_changed"]
+[connection signal="pressed" from="OptionsMenu/Manager/PanelContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]
+
+[editable path="OptionsMenu"]

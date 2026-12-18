@@ -37,58 +37,58 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_graa6"]
 resource_name = "LevelCompleteIn"
-length = 0.33333334
+length = 0.3
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("LevelCompleteScreen:position")
+tracks/0/path = NodePath(".:color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.13333334, 0.26666668),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(210, 1088), Vector2(210, 50), Vector2(210, 118)]
+"values": [Color(0, 0, 0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath(".:color")
+tracks/1/path = NodePath("ButtonContainer:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.33333334),
+"times": PackedFloat32Array(0, 0.2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(0, 0, 0, 0.45882356), Color(0, 0, 0, 0.7058824)]
+"values": [Vector2(-900, 576), Vector2(120, 576)]
 }
 
 [sub_resource type="Animation" id="Animation_gnc8t"]
 resource_name = "LevelCompleteOut"
-length = 0.5
+length = 0.3
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("LevelCompleteScreen:position")
+tracks/0/path = NodePath(".:color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.13333334, 0.26666668),
+"times": PackedFloat32Array(0, 0.23333333, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(210, 118), Vector2(210, 50), Vector2(210, 1088)]
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 0.7058824), Color(0, 0, 0, 1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath(".:color")
+tracks/1/path = NodePath("ButtonContainer:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.33333334, 0.46666667),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(0, 0, 0, 0.7058824), Color(0, 0, 0, 0.7058824), Color(0, 0, 0, 1)]
+"values": [Vector2(120, 576), Vector2(-900, 576)]
 }
 
 [sub_resource type="Animation" id="Animation_uw80c"]
@@ -108,14 +108,14 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("LevelCompleteScreen:position")
+tracks/1/path = NodePath("ButtonContainer:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(210, 1088)]
+"values": [Vector2(-900, 576)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_uw80c"]
@@ -135,77 +135,29 @@ color = Color(0, 0, 0, 1)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=919795746]
 libraries/ = SubResource("AnimationLibrary_uw80c")
 
-[node name="LevelCompleteScreen" type="PanelContainer" parent="." unique_id=1929667571]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -750.0
-offset_top = 548.0
-offset_right = 750.0
-offset_bottom = 1392.001
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("1_ndjkf")
+[node name="ButtonContainer" type="VBoxContainer" parent="." unique_id=1294358673]
+layout_mode = 0
+offset_left = -900.0
+offset_top = 576.0
+offset_right = -200.0
+offset_bottom = 956.0
+theme_override_constants/separation = 40
 script = ExtResource("2_uw80c")
 
-[node name="MarginContainer" type="MarginContainer" parent="LevelCompleteScreen" unique_id=1533046432]
+[node name="Replay" type="Button" parent="ButtonContainer" unique_id=1069498043]
+custom_minimum_size = Vector2(700, 100)
 layout_mode = 2
-theme_override_constants/margin_left = 250
-theme_override_constants/margin_top = 100
-theme_override_constants/margin_right = 250
-theme_override_constants/margin_bottom = 50
-
-[node name="Title" type="RichTextLabel" parent="LevelCompleteScreen/MarginContainer" unique_id=251593445]
-layout_mode = 2
-text = "LEVEL COMPLETED!"
-fit_content = true
-scroll_active = false
-horizontal_alignment = 1
-
-[node name="Star" type="RichTextLabel" parent="LevelCompleteScreen/MarginContainer" unique_id=3626938]
-layout_mode = 2
-text = "Star"
-autowrap_mode = 0
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Star2" type="RichTextLabel" parent="LevelCompleteScreen/MarginContainer" unique_id=2006434871]
-layout_mode = 2
-text = "Star"
-autowrap_mode = 0
-vertical_alignment = 1
-
-[node name="Star3" type="RichTextLabel" parent="LevelCompleteScreen/MarginContainer" unique_id=1387160862]
-layout_mode = 2
-text = "Star"
-autowrap_mode = 0
-horizontal_alignment = 2
-vertical_alignment = 1
-
-[node name="Button Row" type="HBoxContainer" parent="LevelCompleteScreen/MarginContainer" unique_id=752841138]
-layout_mode = 2
-size_flags_vertical = 8
-theme_override_constants/separation = 20
-alignment = 1
-
-[node name="Replay" type="Button" parent="LevelCompleteScreen/MarginContainer/Button Row" unique_id=691388048]
-custom_minimum_size = Vector2(300, 0)
-layout_mode = 2
+theme = ExtResource("1_ndjkf")
 text = "Replay"
 
-[node name="LevelSelect" type="Button" parent="LevelCompleteScreen/MarginContainer/Button Row" unique_id=653169489]
-custom_minimum_size = Vector2(300, 0)
+[node name="Level Select" type="Button" parent="ButtonContainer" unique_id=2100044902]
+custom_minimum_size = Vector2(700, 100)
 layout_mode = 2
+theme = ExtResource("1_ndjkf")
 text = "Level Select"
 
-[node name="MainMenu" type="Button" parent="LevelCompleteScreen/MarginContainer/Button Row" unique_id=1384513674]
-custom_minimum_size = Vector2(300, 0)
+[node name="MainMenu" type="Button" parent="ButtonContainer" unique_id=1772469473]
+custom_minimum_size = Vector2(700, 100)
 layout_mode = 2
+theme = ExtResource("1_ndjkf")
 text = "Main Menu"
-
-[connection signal="pressed" from="LevelCompleteScreen/MarginContainer/Button Row/Replay" to="LevelCompleteScreen" method="_on_replay_pressed"]
-[connection signal="pressed" from="LevelCompleteScreen/MarginContainer/Button Row/LevelSelect" to="LevelCompleteScreen" method="_on_level_select_pressed"]
-[connection signal="pressed" from="LevelCompleteScreen/MarginContainer/Button Row/MainMenu" to="LevelCompleteScreen" method="_on_main_menu_pressed"]

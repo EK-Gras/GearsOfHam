@@ -7,6 +7,16 @@
 [node name="LevelSelect" type="Node2D" unique_id=369954657]
 script = ExtResource("1_uqc0u")
 
+[node name="background top" type="ColorRect" parent="." unique_id=1542671856]
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="background bottom" type="ColorRect" parent="." unique_id=1253777367]
+offset_top = 312.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.63529414, 1, 0.92156863, 1)
+
 [node name="Manager" type="Control" parent="." unique_id=65309265]
 layout_mode = 3
 anchors_preset = 15
@@ -32,19 +42,27 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_constants/separation = 80
 
-[node name="Title" type="RichTextLabel" parent="Manager/PanelContainer/VBoxContainer" unique_id=736774374]
+[node name="ColorRect" type="ColorRect" parent="Manager/PanelContainer/VBoxContainer" unique_id=1834391974]
+custom_minimum_size = Vector2(1400, 200)
 layout_mode = 2
+color = Color(0.96862745, 0.5764706, 0.11764706, 1)
+
+[node name="Title" type="RichTextLabel" parent="Manager/PanelContainer/VBoxContainer/ColorRect" unique_id=736774374]
+layout_mode = 0
+offset_right = 1400.0
+offset_bottom = 240.0
 theme_type_variation = &"RichTextTitle"
-theme_override_font_sizes/normal_font_size = 200
+theme_override_font_sizes/normal_font_size = 170
 text = "Level Select"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0
+horizontal_alignment = 1
 
 [node name="LevelGrid" type="GridContainer" parent="Manager/PanelContainer/VBoxContainer" unique_id=1946146545]
 layout_mode = 2
-theme_override_constants/h_separation = 20
-theme_override_constants/v_separation = 20
+theme_override_constants/h_separation = 53
+theme_override_constants/v_separation = 34
 columns = 5
 
 [node name="Level 1" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=2020371549]

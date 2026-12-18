@@ -2,6 +2,7 @@ extends Node2D
 
 var loaded = true
 var toLoad = "mainMenu"
+@onready var animation_player: AnimationPlayer = $UI/AnimationPlayer
 
 func _ready() -> void:
 	$SceneTransition/AnimationPlayer.play("Fade_Out")
@@ -17,6 +18,7 @@ func _input(event) -> void:
 #TODO
 func CompleteLevel():
 	$SceneTransition.show()
+	animation_player.play("LevelComplete")
 	$SceneTransition/AnimationPlayer.play("LevelCompleteIn")
 
 #endregion
@@ -35,6 +37,7 @@ func transitionStart():
 func completionTransitionStart():
 	$SceneTransition/Fade_Timer.start()
 	$SceneTransition/AnimationPlayer.play("LevelCompleteOut")
+	animation_player.play("LevelCompleteTransition")
 	
 	# check on if loading into level
 func _on_fade_timer_timeout() -> void:

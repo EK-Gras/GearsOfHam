@@ -29,24 +29,23 @@ metadata/_custom_type_script = "uid://ch64rjki160mb"
 [node name="UI" parent="." unique_id=1468897536 instance=ExtResource("1_5jgm0")]
 offset_right = 1920.0
 offset_bottom = 1080.0
+level_title = "Transmission"
 
-[node name="InventoryGear" parent="UI/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="0" unique_id=760405114]
+[node name="InventoryGear" parent="UI/EverythingElse/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="0" unique_id=760405114]
 teeth = 8
 count = 2
 
-[node name="InventoryGear2" parent="UI/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="1" unique_id=1599635414]
-visible = false
+[node name="InventoryGear2" parent="UI/EverythingElse/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="1" unique_id=1599635414]
 kind = 1
 teeth = 10
 count = 1
 
-[node name="InventoryGear3" parent="UI/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="2" unique_id=269607932]
-visible = false
+[node name="InventoryGear3" parent="UI/EverythingElse/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="2" unique_id=269607932]
 kind = 1
 teeth = 12
 count = 2
 
-[node name="InventoryGear4" parent="UI/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="3" unique_id=548293100]
+[node name="InventoryGear4" parent="UI/EverythingElse/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="3" unique_id=548293100]
 visible = false
 
 [node name="GoalLabel" type="RichTextLabel" parent="." unique_id=1687465699]
@@ -61,7 +60,7 @@ fit_content = true
 scroll_active = false
 horizontal_alignment = 1
 
-[node name="GearBoard" type="Control" parent="." unique_id=962489420 node_paths=PackedStringArray("inventory")]
+[node name="GearBoard" type="Control" parent="." unique_id=962489420]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -74,7 +73,6 @@ size_flags_horizontal = 19
 size_flags_vertical = 19
 mouse_filter = 2
 script = ExtResource("3_4d3fe")
-inventory = NodePath("../UI/Inventory Panel")
 metadata/_custom_type_script = "uid://bly17yetgy83j"
 
 [node name="StarterGear" type="Node2D" parent="GearBoard" unique_id=638667661]
@@ -91,23 +89,18 @@ color = Color(0.15294118, 0.6666667, 0.88235295, 1)
 metadata/_custom_type_script = "uid://baf8lnnwcglxs"
 
 [node name="PauseMenu" parent="." unique_id=1841790647 instance=ExtResource("8_8h4de")]
-offset_left = -5.52
+visible = false
 offset_right = 1920.0
 offset_bottom = 1080.0
 
 [node name="SceneTransition" parent="." unique_id=2061957532 instance=ExtResource("7_3ipdw")]
+visible = false
 
-[node name="LevelCompleteScreen" parent="SceneTransition" index="1" unique_id=1929667571]
-offset_bottom = 1586.0
-
-[node name="Fade_Timer" type="Timer" parent="SceneTransition" unique_id=1006522864]
+[node name="Fade_Timer" type="Timer" parent="SceneTransition" unique_id=1042999994]
 wait_time = 0.3
 one_shot = true
 
 [connection signal="level_won" from="LevelCondition" to="." method="_on_level_condition_level_won"]
 [connection signal="mainMenu" from="PauseMenu" to="." method="_main_menu_emitted"]
-[connection signal="completionSceneChanged" from="SceneTransition/LevelCompleteScreen" to="." method="_completion_scene_changed_emitted"]
-[connection signal="timeout" from="SceneTransition/Fade_Timer" to="." method="_on_fade_timer_timeout"]
 
 [editable path="UI"]
-[editable path="SceneTransition"]

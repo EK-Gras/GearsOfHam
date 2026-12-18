@@ -4,8 +4,55 @@
 [ext_resource type="PackedScene" uid="uid://bslnh446hi4lb" path="res://Scenes/UI Scenes/Menus/Transition/SceneTransition.tscn" id="2_hhj4g"]
 [ext_resource type="Theme" uid="uid://58elhy7huw0d" path="res://Resources/MenuTheme.tres" id="3_c80n6"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kcf6t"]
+bg_color = Color(0.63529414, 1, 0.92156863, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wctwt"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+expand_margin_top = 20.0
+expand_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3eqj5"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+expand_margin_top = 20.0
+expand_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ariv1"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+
 [node name="OptionsMenu" type="Node2D" unique_id=1005753432]
 script = ExtResource("1_vsofd")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1107608788]
+offset_right = 1920.0
+offset_bottom = 1080.0
 
 [node name="Manager" type="Control" parent="." unique_id=269407231]
 layout_mode = 3
@@ -23,13 +70,19 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 320.0
+offset_top = 128.0
+offset_right = -320.0
+offset_bottom = -120.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kcf6t")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Manager/PanelContainer" unique_id=601647010]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_constants/separation = 45
 
 [node name="Title" type="RichTextLabel" parent="Manager/PanelContainer/VBoxContainer" unique_id=399261683]
 layout_mode = 2
@@ -38,6 +91,75 @@ text = "Options"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0
+
+[node name="MasterVolume" type="RichTextLabel" parent="Manager/PanelContainer/VBoxContainer" unique_id=16815296]
+layout_mode = 2
+text = "Master Volume:"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="MasterSlider" type="HSlider" parent="Manager/PanelContainer/VBoxContainer" unique_id=1732501797]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/slider = SubResource("StyleBoxFlat_wctwt")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_3eqj5")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_ariv1")
+max_value = 1.0
+step = 0.05
+
+[node name="MasterVolumeValue" type="RichTextLabel" parent="Manager/PanelContainer/VBoxContainer/MasterSlider" unique_id=315688150]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -283.0
+offset_top = -73.0
+offset_right = 285.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "0-100"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="Gear Tolerance" type="RichTextLabel" parent="Manager/PanelContainer/VBoxContainer" unique_id=169722324]
+layout_mode = 2
+text = "Gear Tolerance:"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="Tolerance" type="HSlider" parent="Manager/PanelContainer/VBoxContainer" unique_id=1158787637]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/slider = SubResource("StyleBoxFlat_wctwt")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_3eqj5")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_ariv1")
+max_value = 5.0
+
+[node name="ToleranceValue" type="RichTextLabel" parent="Manager/PanelContainer/VBoxContainer/Tolerance" unique_id=672293543]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -283.0
+offset_top = -73.0
+offset_right = 285.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "0-5"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
 
 [node name="Back" type="Button" parent="Manager/PanelContainer/VBoxContainer" unique_id=1808420891]
 custom_minimum_size = Vector2(300, 100)
@@ -53,5 +175,7 @@ visible = false
 wait_time = 0.3
 one_shot = true
 
+[connection signal="value_changed" from="Manager/PanelContainer/VBoxContainer/MasterSlider" to="." method="_on_master_value_changed"]
+[connection signal="value_changed" from="Manager/PanelContainer/VBoxContainer/Tolerance" to="." method="_on_tolerance_value_changed"]
 [connection signal="pressed" from="Manager/PanelContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]
 [connection signal="timeout" from="SceneTransition/Fade_Timer" to="." method="_on_fade_timer_timeout"]

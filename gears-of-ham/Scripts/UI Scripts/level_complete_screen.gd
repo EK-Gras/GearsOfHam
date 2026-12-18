@@ -1,9 +1,9 @@
-extends PanelContainer
+extends VBoxContainer
 
 signal completionSceneChanged
-@onready var replay: Button = $"MarginContainer/Button Row/Replay"
-@onready var level_select: Button = $"MarginContainer/Button Row/LevelSelect"
-@onready var main_menu: Button = $"MarginContainer/Button Row/MainMenu"
+@onready var replay: Button = $Replay
+@onready var level_select: Button = $"Level Select"
+@onready var main_menu: Button = $MainMenu
 
 func _ready() -> void:
 	replay.pressed.connect(_on_button_pressed.bind("this"))

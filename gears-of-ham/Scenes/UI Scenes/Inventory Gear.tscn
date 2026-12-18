@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://dq4tev78llqvj" path="res://Scripts/UI Scripts/InventoryGearButton.gd" id="1_pxru0"]
 
 [node name="Control" type="PanelContainer" unique_id=548293100]
-anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_right = -1760.0
