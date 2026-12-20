@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://dh2gmsyn1j8mh" path="res://Scenes/UI Scenes/Inventory Gear.tscn" id="1_p8kwh"]
 [ext_resource type="Script" uid="uid://cmq1hcmajnhcp" path="res://Scripts/UI Scripts/level_layout.gd" id="1_qq6tr"]
 [ext_resource type="Texture2D" uid="uid://bkk0irqdmw7kw" path="res://icon.svg" id="3_2hvmx"]
+[ext_resource type="Texture2D" uid="uid://uusb26at14wo" path="res://Resources/UIAssets/GearLevelUI/Interface_Gameplay_InventoryPanel.png" id="3_db4bp"]
+[ext_resource type="Texture2D" uid="uid://cle7r7sy2pi8j" path="res://Resources/UIAssets/GearLevelUI/Interface_Gameplay_LevelBanner.png" id="4_vf8m8"]
+[ext_resource type="Texture2D" uid="uid://bg0phx667t2ts" path="res://Resources/UIAssets/GearLevelUI/Interface_Gameplay_PrevBestBanner.png" id="5_hfbpc"]
 
 [sub_resource type="Animation" id="Animation_2hvmx"]
 resource_name = "LevelComplete"
@@ -172,42 +175,32 @@ layout_mode = 0
 offset_right = 520.0
 offset_bottom = 1080.0
 theme = ExtResource("1_7r0sg")
-theme_override_constants/margin_left = 60
+theme_override_constants/margin_left = 32
 theme_override_constants/margin_top = 0
-theme_override_constants/margin_right = 60
+theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 0
 
-[node name="Background" type="ColorRect" parent="EverythingElse/InventoryBackground" unique_id=232998962]
+[node name="GearMenuBG" type="TextureRect" parent="EverythingElse/InventoryBackground" unique_id=56599744]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
-color = Color(0, 0.44313726, 0.7372549, 1)
+texture = ExtResource("3_db4bp")
 
-[node name="LevelTitlePanel" type="MarginContainer" parent="EverythingElse" unique_id=1873079441]
-layout_mode = 0
-offset_top = 24.0
-offset_right = 520.0
-offset_bottom = 136.0
-theme_override_constants/margin_left = 60
-theme_override_constants/margin_top = 0
-theme_override_constants/margin_right = 60
-theme_override_constants/margin_bottom = 0
-
-[node name="Background" type="ColorRect" parent="EverythingElse/LevelTitlePanel" unique_id=1800358069]
-custom_minimum_size = Vector2(0, 30)
-layout_mode = 2
-color = Color(0.63529414, 1, 0.92156863, 1)
-
-[node name="LevelNumber" type="RichTextLabel" parent="EverythingElse/LevelTitlePanel/Background" unique_id=1073483856]
+[node name="VBoxContainer" type="VBoxContainer" parent="EverythingElse/InventoryBackground/GearMenuBG" unique_id=1151276271]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -200.0
-offset_top = -56.0
-offset_right = 200.0
-offset_bottom = 56.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="EverythingElse/InventoryBackground/GearMenuBG/VBoxContainer" unique_id=1389191095]
+layout_mode = 2
+texture = ExtResource("4_vf8m8")
+
+[node name="LevelNumber" type="RichTextLabel" parent="EverythingElse/InventoryBackground/GearMenuBG/VBoxContainer/Background" unique_id=1073483856]
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 55.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_7r0sg")
@@ -215,17 +208,11 @@ text = "Level 1"
 fit_content = true
 scroll_active = false
 
-[node name="LevelTitle" type="RichTextLabel" parent="EverythingElse/LevelTitlePanel/Background" unique_id=1243269598]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -200.0
-offset_top = -56.0
-offset_right = 200.0
-offset_bottom = 56.0
+[node name="LevelTitle" type="RichTextLabel" parent="EverythingElse/InventoryBackground/GearMenuBG/VBoxContainer/Background" unique_id=1243269598]
+layout_mode = 0
+offset_top = 59.0
+offset_right = 400.0
+offset_bottom = 87.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_7r0sg")
@@ -235,22 +222,12 @@ fit_content = true
 scroll_active = false
 vertical_alignment = 1
 
-[node name="BestPanel" type="MarginContainer" parent="EverythingElse" unique_id=1815947394]
-layout_mode = 0
-offset_top = 152.0
-offset_right = 520.0
-offset_bottom = 191.99985
-theme_override_constants/margin_left = 60
-theme_override_constants/margin_top = 0
-theme_override_constants/margin_right = 60
-theme_override_constants/margin_bottom = 0
-
-[node name="Background" type="ColorRect" parent="EverythingElse/BestPanel" unique_id=774837879]
+[node name="Background2" type="TextureRect" parent="EverythingElse/InventoryBackground/GearMenuBG/VBoxContainer" unique_id=775904415]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
-color = Color(0.96862745, 0.5764706, 0.11764706, 1)
+texture = ExtResource("5_hfbpc")
 
-[node name="PrevBest" type="RichTextLabel" parent="EverythingElse/BestPanel/Background" unique_id=947214195]
+[node name="PrevBest" type="RichTextLabel" parent="EverythingElse/InventoryBackground/GearMenuBG/VBoxContainer/Background2" unique_id=947214195]
 layout_mode = 0
 offset_right = 396.0
 offset_bottom = 40.0
@@ -261,7 +238,7 @@ fit_content = true
 scroll_active = false
 vertical_alignment = 1
 
-[node name="StarPlaceholder" type="TextureRect" parent="EverythingElse/BestPanel/Background" unique_id=1071294877]
+[node name="StarPlaceholder" type="TextureRect" parent="EverythingElse/InventoryBackground/GearMenuBG/VBoxContainer/Background2" unique_id=1071294877]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -276,6 +253,26 @@ grow_horizontal = 0
 grow_vertical = 2
 texture = ExtResource("3_2hvmx")
 expand_mode = 1
+
+[node name="LevelTitlePanel" type="MarginContainer" parent="EverythingElse" unique_id=1873079441]
+layout_mode = 0
+offset_top = 24.0
+offset_right = 520.0
+offset_bottom = 136.0
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 0
+
+[node name="BestPanel" type="MarginContainer" parent="EverythingElse" unique_id=1815947394]
+layout_mode = 0
+offset_top = 152.0
+offset_right = 520.0
+offset_bottom = 191.99985
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 0
 
 [node name="StarAward" type="MarginContainer" parent="EverythingElse" unique_id=1506306095]
 visible = false
@@ -344,15 +341,23 @@ theme_override_constants/separation = 48
 
 [node name="InventoryGear" parent="EverythingElse/Inventory Panel" unique_id=760405114 instance=ExtResource("1_p8kwh")]
 layout_mode = 2
+size_flags_vertical = 3
+disabled = true
 
 [node name="InventoryGear2" parent="EverythingElse/Inventory Panel" unique_id=1599635414 instance=ExtResource("1_p8kwh")]
 layout_mode = 2
+size_flags_vertical = 3
+disabled = true
 
 [node name="InventoryGear3" parent="EverythingElse/Inventory Panel" unique_id=269607932 instance=ExtResource("1_p8kwh")]
 layout_mode = 2
+size_flags_vertical = 3
+disabled = true
 
 [node name="InventoryGear4" parent="EverythingElse/Inventory Panel" unique_id=548293100 instance=ExtResource("1_p8kwh")]
 layout_mode = 2
+size_flags_vertical = 3
+disabled = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=223553844]
 libraries/ = SubResource("AnimationLibrary_87mv4")

@@ -2,7 +2,13 @@
 
 [ext_resource type="Theme" uid="uid://58elhy7huw0d" path="res://Resources/MenuTheme.tres" id="1_kuxk1"]
 [ext_resource type="Script" uid="uid://bbddujaqflkal" path="res://Scripts/UI Scripts/pause_menu.gd" id="2_2wcqj"]
+[ext_resource type="Texture2D" uid="uid://cq4htag004cje" path="res://Resources/UIAssets/MainMenu/Interface_TitleScreen_Panel.png" id="3_0xhvt"]
 [ext_resource type="PackedScene" uid="uid://jjvta4j4ou8w" path="res://Scenes/UI Scenes/Menus/OptionsMenu.tscn" id="3_8kucd"]
+[ext_resource type="Texture2D" uid="uid://b6uqwlcsvpn0q" path="res://Resources/UIAssets/Interface_General_LongButton_Unselected.png" id="4_pqjqm"]
+[ext_resource type="Texture2D" uid="uid://c30hnv6js71go" path="res://Resources/UIAssets/MainMenu/Interface_TitleScreen_Title.png" id="4_qtsss"]
+[ext_resource type="Texture2D" uid="uid://d1t1y3o4hkon0" path="res://Resources/UIAssets/Interface_General_LongButton_Selected.png" id="5_qtsss"]
+[ext_resource type="Texture2D" uid="uid://b06pj10efkl43" path="res://Resources/UIAssets/Interface_General_LongButton_Hovered.png" id="6_gawwq"]
+[ext_resource type="LabelSettings" uid="uid://dqvbc5pgr6wee" path="res://Resources/WhiteLabelSettings.tres" id="7_axlji"]
 
 [node name="PauseMenu" type="Control" unique_id=1841790647]
 process_mode = 3
@@ -15,11 +21,11 @@ grow_vertical = 2
 theme = ExtResource("1_kuxk1")
 script = ExtResource("2_2wcqj")
 
-[node name="Background" type="ColorRect" parent="." unique_id=1849999069]
+[node name="Background" type="TextureRect" parent="." unique_id=1976379210]
 layout_mode = 0
 offset_right = 728.0
 offset_bottom = 1080.0
-color = Color(0.63529414, 1, 0.92156863, 1)
+texture = ExtResource("3_0xhvt")
 
 [node name="Shade" type="ColorRect" parent="." unique_id=2119317586]
 layout_mode = 0
@@ -40,35 +46,94 @@ size_flags_horizontal = 0
 size_flags_vertical = 4
 theme_override_constants/separation = 50
 
-[node name="Title" type="RichTextLabel" parent="PauseContainer/PauseVbox" unique_id=473977068]
+[node name="ColorRect" type="TextureRect" parent="PauseContainer/PauseVbox" unique_id=603611633]
+custom_minimum_size = Vector2(600, 400)
 layout_mode = 2
-theme_type_variation = &"RichTextTitle"
-theme_override_font_sizes/normal_font_size = 150
-text = "Paused"
-fit_content = true
-scroll_active = false
-autowrap_mode = 0
+texture = ExtResource("4_qtsss")
 
-[node name="Resume" type="Button" parent="PauseContainer/PauseVbox" unique_id=521540766]
-custom_minimum_size = Vector2(800, 90)
+[node name="Resume" type="TextureButton" parent="PauseContainer/PauseVbox" unique_id=1156686928]
+custom_minimum_size = Vector2(700, 100)
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 0
 size_flags_vertical = 0
-text = "Resume"
+texture_normal = ExtResource("4_pqjqm")
+texture_pressed = ExtResource("5_qtsss")
+texture_hover = ExtResource("6_gawwq")
+texture_focused = ExtResource("5_qtsss")
 
-[node name="Options" type="Button" parent="PauseContainer/PauseVbox" unique_id=1150321016]
-custom_minimum_size = Vector2(800, 90)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-text = "Options"
+[node name="MarginContainer" type="MarginContainer" parent="PauseContainer/PauseVbox/Resume" unique_id=973883796]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
 
-[node name="Main Menu" type="Button" parent="PauseContainer/PauseVbox" unique_id=93193001]
-custom_minimum_size = Vector2(800, 90)
+[node name="Label" type="Label" parent="PauseContainer/PauseVbox/Resume/MarginContainer" unique_id=848572879]
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_vertical = 1
+text = "RESUME"
+label_settings = ExtResource("7_axlji")
+
+[node name="Options" type="TextureButton" parent="PauseContainer/PauseVbox" unique_id=1699650929]
+custom_minimum_size = Vector2(700, 100)
+layout_mode = 2
+size_flags_horizontal = 0
 size_flags_vertical = 0
-text = "Main Menu"
+texture_normal = ExtResource("4_pqjqm")
+texture_pressed = ExtResource("5_qtsss")
+texture_hover = ExtResource("6_gawwq")
+texture_focused = ExtResource("5_qtsss")
+
+[node name="MarginContainer" type="MarginContainer" parent="PauseContainer/PauseVbox/Options" unique_id=877184962]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Label" type="Label" parent="PauseContainer/PauseVbox/Options/MarginContainer" unique_id=1814958064]
+layout_mode = 2
+size_flags_vertical = 1
+text = "OPTIONS"
+label_settings = ExtResource("7_axlji")
+
+[node name="MainMenu" type="TextureButton" parent="PauseContainer/PauseVbox" unique_id=906285613]
+custom_minimum_size = Vector2(700, 100)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture_normal = ExtResource("4_pqjqm")
+texture_pressed = ExtResource("5_qtsss")
+texture_hover = ExtResource("6_gawwq")
+texture_focused = ExtResource("5_qtsss")
+
+[node name="MarginContainer" type="MarginContainer" parent="PauseContainer/PauseVbox/MainMenu" unique_id=1067564886]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Label" type="Label" parent="PauseContainer/PauseVbox/MainMenu/MarginContainer" unique_id=1676200872]
+layout_mode = 2
+size_flags_vertical = 1
+text = "MAIN MENU"
+label_settings = ExtResource("7_axlji")
 
 [node name="OptionsMenu" parent="." unique_id=1005753432 instance=ExtResource("3_8kucd")]
 visible = false
@@ -76,7 +141,7 @@ script = null
 
 [connection signal="pressed" from="PauseContainer/PauseVbox/Resume" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="PauseContainer/PauseVbox/Options" to="." method="_on_options_pressed"]
-[connection signal="pressed" from="PauseContainer/PauseVbox/Main Menu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="PauseContainer/PauseVbox/MainMenu" to="." method="_on_main_menu_pressed"]
 [connection signal="value_changed" from="OptionsMenu/Manager/PanelContainer/VBoxContainer/MasterSlider" to="." method="_on_master_volume_value_changed"]
 [connection signal="value_changed" from="OptionsMenu/Manager/PanelContainer/VBoxContainer/Tolerance" to="." method="_on_tolerance_value_changed"]
 [connection signal="pressed" from="OptionsMenu/Manager/PanelContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]

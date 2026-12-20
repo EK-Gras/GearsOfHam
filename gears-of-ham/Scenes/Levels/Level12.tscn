@@ -4,10 +4,14 @@
 [ext_resource type="Script" uid="uid://ch64rjki160mb" path="res://Scripts/GearLogics/level_condition.gd" id="2_ljqb7"]
 [ext_resource type="Script" uid="uid://bf38648i2hh4n" path="res://Scripts/GearLogics/win_goal.gd" id="3_s5jet"]
 [ext_resource type="PackedScene" uid="uid://wyquptjadbo2" path="res://Scenes/UI Scenes/LevelLayout.tscn" id="4_ebwqq"]
+[ext_resource type="Texture2D" uid="uid://7wsilsfgf7ob" path="res://Resources/UIAssets/GearLevelUI/Interface_Gameplay_InventoryButton_8Gear_Unselected.png" id="5_lhiu5"]
 [ext_resource type="Script" uid="uid://bly17yetgy83j" path="res://Scripts/UI Scripts/gear_board.gd" id="5_n1ahd"]
+[ext_resource type="Texture2D" uid="uid://ch70uw7ulse2w" path="res://Resources/UIAssets/GearLevelUI/Interface_Gameplay_InventoryButton_8Gear_Hovered.png" id="6_g0doq"]
 [ext_resource type="Script" uid="uid://18fa8xg0udt2" path="res://Scripts/GearLogics/starter_gear.gd" id="6_lhiu5"]
 [ext_resource type="Script" uid="uid://dkq8vjko5iyd5" path="res://Scripts/GearLogics/target_gear.gd" id="7_iwnsr"]
+[ext_resource type="Texture2D" uid="uid://m64ijg72x8bq" path="res://Resources/UIAssets/GearLevelUI/Interface_Gameplay_InventoryButton_Belt_Unselected.png" id="7_kr7by"]
 [ext_resource type="PackedScene" uid="uid://ct8hoayjc28rk" path="res://Scenes/UI Scenes/Menus/PauseMenu.tscn" id="8_kr7by"]
+[ext_resource type="Texture2D" uid="uid://dw106ontq1x2x" path="res://Resources/UIAssets/GearLevelUI/Interface_Gameplay_InventoryButton_Belt_Unselected copy.png" id="8_lwg8p"]
 [ext_resource type="PackedScene" uid="uid://bslnh446hi4lb" path="res://Scenes/UI Scenes/Menus/Transition/SceneTransition.tscn" id="9_lwg8p"]
 
 [sub_resource type="Resource" id="Resource_kri6y"]
@@ -28,18 +32,24 @@ metadata/_custom_type_script = "uid://ch64rjki160mb"
 offset_right = 1920.0
 offset_bottom = 1080.0
 
-[node name="Background" parent="UI" index="0" unique_id=1537980493]
-color = Color(0.33660764, 0.3366076, 0.3366076, 1)
-
 [node name="InventoryGear" parent="UI/EverythingElse/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="0" unique_id=760405114]
+disabled = false
+texture_normal = ExtResource("5_lhiu5")
+texture_pressed = ExtResource("6_g0doq")
+texture_hover = ExtResource("6_g0doq")
 teeth = 8
 count = 3
 
 [node name="InventoryGear2" parent="UI/EverythingElse/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="1" unique_id=1599635414]
+disabled = false
 teeth = 10
 count = 2
 
 [node name="InventoryGear3" parent="UI/EverythingElse/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="2" unique_id=269607932]
+disabled = false
+texture_normal = ExtResource("7_kr7by")
+texture_pressed = ExtResource("8_lwg8p")
+texture_hover = ExtResource("8_lwg8p")
 kind = 1
 teeth = 12
 count = 2

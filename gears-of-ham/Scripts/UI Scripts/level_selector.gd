@@ -1,4 +1,4 @@
-extends Node2D
+extends Control
 
 # bool for transition
 var loaded = true
@@ -12,7 +12,7 @@ var path
 # stored data location
 var levels_unlocked = [0]
 # grid reference
-@onready var level_grid: GridContainer = $Manager/PanelContainer/VBoxContainer/LevelGrid
+@onready var level_grid: GridContainer = $SelectContainer/Margin/LevelGrid
 
 func _ready() -> void:
 	$SceneTransition/AnimationPlayer.play("Fade_Out")
@@ -49,12 +49,12 @@ func _on_button_pressed(id : int) -> void:
 #endregion
 	
 #region UI Functions
-func _on_back_pressed() -> void:
-	$SceneTransition.show()
-	$SceneTransition/Fade_Timer.start()
-	$SceneTransition/AnimationPlayer.play("Fade_In")
-	path = "res://Scenes/UI Scenes/Menus/MainMenu.tscn"
-
+#func _on_back_pressed() -> void:
+#	$SceneTransition.show()
+#	$SceneTransition/Fade_Timer.start()
+#	$SceneTransition/AnimationPlayer.play("Fade_In")
+#	path = "res://Scenes/UI Scenes/Menus/MainMenu.tscn"
+#
 func _on_fade_timer_timeout() -> void:
 	#print("timeout")
 	if loaded:

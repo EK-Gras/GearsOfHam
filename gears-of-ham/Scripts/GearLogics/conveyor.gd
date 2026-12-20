@@ -4,14 +4,17 @@ class_name Conveyor extends DraggablePart
 const END_A: int = 0
 const END_B: int = 1
 const NONE: int = -1
-const HANDLE_RADIUS: float = 14.0
+const HANDLE_RADIUS: float = 32.0
 const LINE_GRAB: float = 10.0
-const BAND_GAP: float = 4.0
-const BAND_RADIUS: float = 16.0
+const BAND_GAP: float = 16.0
+const BAND_RADIUS: float = 32.0
 const ARC_STEPS: int = 32
+const CURSOR_THICKNESS: float = 4.0
+const CONVEYOR_THICKNESS: float = 16.0
+const INNER_TO_OUTER: float = 0.5
 
-const BELT_COLOR := Color(0.297, 0.127, 0.0, 1.0)
-const BELT_INNER := Color(1.0, 0.02, 0.0, 1.0)
+const BELT_COLOR := Color(0.65, 0.65, 0.65, 1.0)
+const BELT_INNER := Color(0.35, 0.35, 0.35, 1.0)
 const JAM_COLOR := Color(0.5, 0.1, 0.1)
 
 @export var gear_a: Gear:
@@ -138,8 +141,8 @@ func _draw() -> void:
 	
 	var band: PackedVector2Array = get_band_points()
 	if not band.is_empty():
-		draw_polyline(band, outer, 8.0, true)
-		draw_polyline(band, BELT_INNER, 3.0, true)
+		draw_polyline(band, outer, CONVEYOR_THICKNESS, true)
+		draw_polyline(band, BELT_INNER, INNER_TO_OUTER * CONVEYOR_THICKNESS, true)
 		return
 	
 	var a: Vector2 = to_local(get_end_global(END_A))
@@ -154,4 +157,4 @@ func _draw() -> void:
 			draw_circle(point, HANDLE_RADIUS * 0.7, outer)
 			draw_circle(point, HANDLE_RADIUS * 0.35, BELT_INNER)
 		else:
-			draw_arc(point, HANDLE_RADIUS, 0.0, TAU, 24, BELT_INNER, 3.0)
+			draw_arc(point, HANDLE_RADIUS, 0.0, TAU, 24, BELT_INNER, CURSOR_THICKNESS)

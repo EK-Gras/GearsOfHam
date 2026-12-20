@@ -1,21 +1,33 @@
 [gd_scene format=3 uid="uid://dkrmtrky8ljwy"]
 
 [ext_resource type="Theme" uid="uid://58elhy7huw0d" path="res://Resources/MenuTheme.tres" id="1_h2ypf"]
+[ext_resource type="Texture2D" uid="uid://cq4htag004cje" path="res://Resources/UIAssets/MainMenu/Interface_TitleScreen_Panel.png" id="2_bw3wf"]
 [ext_resource type="Script" uid="uid://clgxeskunmjk" path="res://Scripts/UI Scripts/main_menu.gd" id="2_vq3uf"]
 [ext_resource type="PackedScene" uid="uid://bslnh446hi4lb" path="res://Scenes/UI Scenes/Menus/Transition/SceneTransition.tscn" id="3_g2dfc"]
+[ext_resource type="Texture2D" uid="uid://b6uqwlcsvpn0q" path="res://Resources/UIAssets/Interface_General_LongButton_Unselected.png" id="3_pu2ar"]
+[ext_resource type="Texture2D" uid="uid://rjqoc32dbwrn" path="res://Resources/UIAssets/Interface_General_Background.png" id="3_s7b2x"]
+[ext_resource type="Texture2D" uid="uid://d1t1y3o4hkon0" path="res://Resources/UIAssets/Interface_General_LongButton_Selected.png" id="4_pp5lr"]
+[ext_resource type="Texture2D" uid="uid://b06pj10efkl43" path="res://Resources/UIAssets/Interface_General_LongButton_Hovered.png" id="5_bw3wf"]
+[ext_resource type="Texture2D" uid="uid://c30hnv6js71go" path="res://Resources/UIAssets/MainMenu/Interface_TitleScreen_Title.png" id="5_s7b2x"]
+[ext_resource type="LabelSettings" uid="uid://dqvbc5pgr6wee" path="res://Resources/WhiteLabelSettings.tres" id="9_gvk8y"]
+[ext_resource type="Texture2D" uid="uid://g15qgc5sa3we" path="res://Resources/UIAssets/MainMenu/Interface_TitleScreen_CloseGameButton_Unselected.png" id="9_kaq4g"]
+[ext_resource type="Texture2D" uid="uid://cdq0ct1jsuk2n" path="res://Resources/UIAssets/MainMenu/Interface_TitleScreen_CloseGameButton_Selected.png" id="10_gvk8y"]
+[ext_resource type="Texture2D" uid="uid://4502mg3q7fxx" path="res://Resources/UIAssets/MainMenu/Interface_TitleScreen_CloseGameButton_Hovered.png" id="11_vu7cq"]
 
 [node name="MainMenu" type="Node2D" unique_id=665008762]
 script = ExtResource("2_vq3uf")
 
-[node name="BackgroundLeft" type="ColorRect" parent="." unique_id=1477278347]
+[node name="BackgroundLeft" type="TextureRect" parent="." unique_id=367833407]
 offset_right = 656.0
 offset_bottom = 1080.0
-color = Color(0.63529414, 1, 0.92156863, 1)
+texture = ExtResource("2_bw3wf")
 
-[node name="BackgroundRight" type="ColorRect" parent="." unique_id=2025261274]
+[node name="BackgroundRight" type="TextureRect" parent="." unique_id=1723873717]
 offset_left = 656.0
 offset_right = 1920.0
 offset_bottom = 1080.0
+texture = ExtResource("3_s7b2x")
+expand_mode = 1
 
 [node name="Manager" type="Control" parent="." unique_id=587054038]
 layout_mode = 3
@@ -47,48 +59,104 @@ size_flags_horizontal = 0
 size_flags_vertical = 0
 theme_override_constants/separation = 50
 
-[node name="ColorRect" type="ColorRect" parent="Manager/PanelContainer/MarginContainer/VBoxContainer" unique_id=1973654978]
-custom_minimum_size = Vector2(1050, 400)
+[node name="ColorRect" type="TextureRect" parent="Manager/PanelContainer/MarginContainer/VBoxContainer" unique_id=854509184]
+custom_minimum_size = Vector2(600, 400)
 layout_mode = 2
-color = Color(1, 0.56111485, 0.16450071, 1)
+texture = ExtResource("5_s7b2x")
 
-[node name="Title" type="RichTextLabel" parent="Manager/PanelContainer/MarginContainer/VBoxContainer/ColorRect" unique_id=1609462911]
-layout_mode = 0
-offset_left = 20.0
-offset_top = 20.0
-offset_right = 1033.0
-offset_bottom = 370.0
-theme_type_variation = &"RichTextTitle"
-text = "Gears of Ham"
-fit_content = true
-scroll_active = false
-autowrap_mode = 0
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Play" type="Button" parent="Manager/PanelContainer/MarginContainer/VBoxContainer" unique_id=371682746]
+[node name="Play" type="TextureButton" parent="Manager/PanelContainer/MarginContainer/VBoxContainer" unique_id=550562352]
 custom_minimum_size = Vector2(700, 100)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-text = " Play"
-alignment = 0
+texture_normal = ExtResource("3_pu2ar")
+texture_pressed = ExtResource("4_pp5lr")
+texture_hover = ExtResource("5_bw3wf")
+texture_focused = ExtResource("4_pp5lr")
 
-[node name="Options" type="Button" parent="Manager/PanelContainer/MarginContainer/VBoxContainer" unique_id=1025292405]
+[node name="MarginContainer" type="MarginContainer" parent="Manager/PanelContainer/MarginContainer/VBoxContainer/Play" unique_id=1046198081]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Label" type="Label" parent="Manager/PanelContainer/MarginContainer/VBoxContainer/Play/MarginContainer" unique_id=501748146]
+layout_mode = 2
+size_flags_vertical = 1
+text = "START"
+label_settings = ExtResource("9_gvk8y")
+
+[node name="Options" type="TextureButton" parent="Manager/PanelContainer/MarginContainer/VBoxContainer" unique_id=1838918192]
 custom_minimum_size = Vector2(700, 100)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-text = " Options"
-alignment = 0
+texture_normal = ExtResource("3_pu2ar")
+texture_pressed = ExtResource("4_pp5lr")
+texture_hover = ExtResource("5_bw3wf")
+texture_focused = ExtResource("4_pp5lr")
 
-[node name="Credits" type="Button" parent="Manager/PanelContainer/MarginContainer/VBoxContainer" unique_id=845293101]
+[node name="MarginContainer" type="MarginContainer" parent="Manager/PanelContainer/MarginContainer/VBoxContainer/Options" unique_id=1760090823]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Label" type="Label" parent="Manager/PanelContainer/MarginContainer/VBoxContainer/Options/MarginContainer" unique_id=737909152]
+layout_mode = 2
+size_flags_vertical = 1
+text = "OPTIONS"
+label_settings = ExtResource("9_gvk8y")
+
+[node name="Credits" type="TextureButton" parent="Manager/PanelContainer/MarginContainer/VBoxContainer" unique_id=1313716206]
 custom_minimum_size = Vector2(700, 100)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-text = " Credits"
-alignment = 0
+texture_normal = ExtResource("3_pu2ar")
+texture_pressed = ExtResource("4_pp5lr")
+texture_hover = ExtResource("5_bw3wf")
+texture_focused = ExtResource("4_pp5lr")
+
+[node name="MarginContainer" type="MarginContainer" parent="Manager/PanelContainer/MarginContainer/VBoxContainer/Credits" unique_id=325503608]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Label" type="Label" parent="Manager/PanelContainer/MarginContainer/VBoxContainer/Credits/MarginContainer" unique_id=835152395]
+layout_mode = 2
+size_flags_vertical = 1
+text = "CREDITS"
+label_settings = ExtResource("9_gvk8y")
+
+[node name="Exit" type="TextureButton" parent="Manager/PanelContainer/MarginContainer/VBoxContainer" unique_id=680720177]
+custom_minimum_size = Vector2(700, 100)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture_normal = ExtResource("9_kaq4g")
+texture_pressed = ExtResource("10_gvk8y")
+texture_hover = ExtResource("11_vu7cq")
+texture_focused = ExtResource("10_gvk8y")
 
 [node name="SceneTransition" parent="." unique_id=2061957532 instance=ExtResource("3_g2dfc")]
 visible = false
@@ -101,4 +169,5 @@ one_shot = true
 [connection signal="pressed" from="Manager/PanelContainer/MarginContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Manager/PanelContainer/MarginContainer/VBoxContainer/Options" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="Manager/PanelContainer/MarginContainer/VBoxContainer/Credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="Manager/PanelContainer/MarginContainer/VBoxContainer/Exit" to="." method="_on_exit_pressed"]
 [connection signal="timeout" from="SceneTransition/Fade_Timer" to="." method="_on_fade_timer_timeout"]

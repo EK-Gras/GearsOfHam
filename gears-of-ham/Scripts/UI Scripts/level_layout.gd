@@ -15,9 +15,9 @@ extends Control
 	set(value):
 		level_title = value
 		
-@onready var level_number_text: RichTextLabel = $EverythingElse/LevelTitlePanel/Background/LevelNumber
-@onready var prev_best_text: RichTextLabel = $EverythingElse/BestPanel/Background/PrevBest
-@onready var level_title_text: RichTextLabel = $EverythingElse/LevelTitlePanel/Background/LevelTitle
+@onready var level_number_text: RichTextLabel = $EverythingElse/InventoryBackground/GearMenuBG/VBoxContainer/Background/LevelNumber
+@onready var prev_best_text: RichTextLabel = $EverythingElse/InventoryBackground/GearMenuBG/VBoxContainer/Background2/PrevBest
+@onready var level_title_text: RichTextLabel = $EverythingElse/InventoryBackground/GearMenuBG/VBoxContainer/Background/LevelTitle
 
 
 func _ready() -> void:

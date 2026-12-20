@@ -1,178 +1,369 @@
 [gd_scene format=3 uid="uid://e1fdor36syea"]
 
 [ext_resource type="Script" uid="uid://dtcerigqu4mes" path="res://Scripts/UI Scripts/level_selector.gd" id="1_uqc0u"]
-[ext_resource type="Theme" uid="uid://58elhy7huw0d" path="res://Resources/MenuTheme.tres" id="2_cntqx"]
 [ext_resource type="PackedScene" uid="uid://bslnh446hi4lb" path="res://Scenes/UI Scenes/Menus/Transition/SceneTransition.tscn" id="3_7i7v6"]
+[ext_resource type="Texture2D" uid="uid://dwpj7l4kai73n" path="res://Resources/UIAssets/LevelSelectMenu/Interface_LevelSelect_LevelButton_Unselected.png" id="3_grjvw"]
+[ext_resource type="Texture2D" uid="uid://bhx36ert7woe8" path="res://Resources/UIAssets/LevelSelectMenu/Interface_LevelSelect_Panel.png" id="3_hsrv8"]
+[ext_resource type="Texture2D" uid="uid://gsvnnyxdcjs7" path="res://Resources/UIAssets/LevelSelectMenu/Interface_LevelSelect_Decal.png" id="4_n8noj"]
+[ext_resource type="Texture2D" uid="uid://b18dphcjqrar8" path="res://Resources/UIAssets/LevelSelectMenu/Interface_LevelSelect_WorldButton_Selected_1.png" id="4_qyatu"]
+[ext_resource type="Texture2D" uid="uid://dfdp6ihh3jjl8" path="res://Resources/UIAssets/LevelSelectMenu/Interface_LevelSelect_WorldButton_Hovered_1.png" id="5_u2vhb"]
 
-[node name="LevelSelect" type="Node2D" unique_id=369954657]
-script = ExtResource("1_uqc0u")
+[sub_resource type="LabelSettings" id="LabelSettings_db4bp"]
+font_size = 80
+outline_size = 10
 
-[node name="background top" type="ColorRect" parent="." unique_id=1542671856]
-offset_right = 1920.0
-offset_bottom = 1080.0
-
-[node name="background bottom" type="ColorRect" parent="." unique_id=1253777367]
-offset_top = 312.0
-offset_right = 1920.0
-offset_bottom = 1080.0
-color = Color(0.63529414, 1, 0.92156863, 1)
-
-[node name="Manager" type="Control" parent="." unique_id=65309265]
+[node name="LevelSelect" type="Control" unique_id=1929845372]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 1920.0
-offset_bottom = 1080.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_cntqx")
+script = ExtResource("1_uqc0u")
 
-[node name="PanelContainer" type="PanelContainer" parent="Manager" unique_id=60730604]
+[node name="BGContainer" type="VBoxContainer" parent="." unique_id=1895671499]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Manager/PanelContainer" unique_id=287454858]
+[node name="background top" type="ColorRect" parent="BGContainer" unique_id=24598976]
 layout_mode = 2
+size_flags_vertical = 3
+
+[node name="background bottom" type="TextureRect" parent="BGContainer" unique_id=4251676]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+texture = ExtResource("3_hsrv8")
+stretch_mode = 6
+
+[node name="LevelSelectTitle" type="TextureRect" parent="." unique_id=1893101803]
+custom_minimum_size = Vector2(1400, 200)
+layout_mode = 0
+offset_top = 195.455
+offset_right = 1920.0
+offset_bottom = 516.4554
+size_flags_vertical = 3
+texture = ExtResource("4_n8noj")
+stretch_mode = 5
+
+[node name="SelectContainer" type="VBoxContainer" parent="." unique_id=287454858]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_constants/separation = 80
 
-[node name="ColorRect" type="ColorRect" parent="Manager/PanelContainer/VBoxContainer" unique_id=1834391974]
-custom_minimum_size = Vector2(1400, 200)
+[node name="Padding" type="Control" parent="SelectContainer" unique_id=406338345]
 layout_mode = 2
-color = Color(0.96862745, 0.5764706, 0.11764706, 1)
+size_flags_vertical = 3
 
-[node name="Title" type="RichTextLabel" parent="Manager/PanelContainer/VBoxContainer/ColorRect" unique_id=736774374]
-layout_mode = 0
-offset_right = 1400.0
-offset_bottom = 240.0
-theme_type_variation = &"RichTextTitle"
-theme_override_font_sizes/normal_font_size = 170
-text = "Level Select"
-fit_content = true
-scroll_active = false
-autowrap_mode = 0
-horizontal_alignment = 1
+[node name="Margin" type="MarginContainer" parent="SelectContainer" unique_id=1879845150]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+theme_override_constants/margin_left = 320
+theme_override_constants/margin_top = 128
+theme_override_constants/margin_right = 320
+theme_override_constants/margin_bottom = 128
 
-[node name="LevelGrid" type="GridContainer" parent="Manager/PanelContainer/VBoxContainer" unique_id=1946146545]
+[node name="LevelGrid" type="GridContainer" parent="SelectContainer/Margin" unique_id=1946146545]
 layout_mode = 2
 theme_override_constants/h_separation = 53
 theme_override_constants/v_separation = 34
-columns = 5
+columns = 6
 
-[node name="Level 1" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=2020371549]
+[node name="Level 1" type="TextureButton" parent="SelectContainer/Margin/LevelGrid" unique_id=1953750200]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+texture_normal = ExtResource("3_grjvw")
+texture_pressed = ExtResource("4_qyatu")
+texture_hover = ExtResource("5_u2vhb")
+texture_disabled = ExtResource("3_grjvw")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="SelectContainer/Margin/LevelGrid/Level 1" unique_id=1640606382]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "1"
+label_settings = SubResource("LabelSettings_db4bp")
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Level 2" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=1428049166]
+[node name="Level 2" type="TextureButton" parent="SelectContainer/Margin/LevelGrid" unique_id=838261378]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+texture_normal = ExtResource("3_grjvw")
+texture_pressed = ExtResource("4_qyatu")
+texture_hover = ExtResource("5_u2vhb")
+texture_disabled = ExtResource("3_grjvw")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="SelectContainer/Margin/LevelGrid/Level 2" unique_id=1662922253]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "2"
+label_settings = SubResource("LabelSettings_db4bp")
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Level 3" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=610885976]
+[node name="Level 3" type="TextureButton" parent="SelectContainer/Margin/LevelGrid" unique_id=814402342]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+texture_normal = ExtResource("3_grjvw")
+texture_pressed = ExtResource("4_qyatu")
+texture_hover = ExtResource("5_u2vhb")
+texture_disabled = ExtResource("3_grjvw")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="SelectContainer/Margin/LevelGrid/Level 3" unique_id=1076485133]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "3"
+label_settings = SubResource("LabelSettings_db4bp")
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Level 4" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=196873513]
+[node name="Level 4" type="TextureButton" parent="SelectContainer/Margin/LevelGrid" unique_id=970055375]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+texture_normal = ExtResource("3_grjvw")
+texture_pressed = ExtResource("4_qyatu")
+texture_hover = ExtResource("5_u2vhb")
+texture_disabled = ExtResource("3_grjvw")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="SelectContainer/Margin/LevelGrid/Level 4" unique_id=2028037803]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "4"
+label_settings = SubResource("LabelSettings_db4bp")
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Level 5" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=971321662]
+[node name="Level 5" type="TextureButton" parent="SelectContainer/Margin/LevelGrid" unique_id=2097415780]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+texture_normal = ExtResource("3_grjvw")
+texture_pressed = ExtResource("4_qyatu")
+texture_hover = ExtResource("5_u2vhb")
+texture_disabled = ExtResource("3_grjvw")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="SelectContainer/Margin/LevelGrid/Level 5" unique_id=1612599136]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "5"
+label_settings = SubResource("LabelSettings_db4bp")
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Level 6" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=519784555]
+[node name="Level 6" type="TextureButton" parent="SelectContainer/Margin/LevelGrid" unique_id=130251268]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+texture_normal = ExtResource("3_grjvw")
+texture_pressed = ExtResource("4_qyatu")
+texture_hover = ExtResource("5_u2vhb")
+texture_disabled = ExtResource("3_grjvw")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="SelectContainer/Margin/LevelGrid/Level 6" unique_id=857114878]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "6"
+label_settings = SubResource("LabelSettings_db4bp")
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Level 7" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=1372202969]
+[node name="Level 7" type="TextureButton" parent="SelectContainer/Margin/LevelGrid" unique_id=1604517406]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+texture_normal = ExtResource("3_grjvw")
+texture_pressed = ExtResource("4_qyatu")
+texture_hover = ExtResource("5_u2vhb")
+texture_disabled = ExtResource("3_grjvw")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="SelectContainer/Margin/LevelGrid/Level 7" unique_id=1091525992]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "7"
+label_settings = SubResource("LabelSettings_db4bp")
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Level 8" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=881714024]
+[node name="Level 8" type="TextureButton" parent="SelectContainer/Margin/LevelGrid" unique_id=1253294185]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+texture_normal = ExtResource("3_grjvw")
+texture_pressed = ExtResource("4_qyatu")
+texture_hover = ExtResource("5_u2vhb")
+texture_disabled = ExtResource("3_grjvw")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="SelectContainer/Margin/LevelGrid/Level 8" unique_id=1757683202]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "8"
+label_settings = SubResource("LabelSettings_db4bp")
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Level 9" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=940971576]
+[node name="Level 9" type="TextureButton" parent="SelectContainer/Margin/LevelGrid" unique_id=56424992]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+texture_normal = ExtResource("3_grjvw")
+texture_pressed = ExtResource("4_qyatu")
+texture_hover = ExtResource("5_u2vhb")
+texture_disabled = ExtResource("3_grjvw")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="SelectContainer/Margin/LevelGrid/Level 9" unique_id=1848049428]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "9"
+label_settings = SubResource("LabelSettings_db4bp")
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Level 10" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=866481630]
+[node name="Level 10" type="TextureButton" parent="SelectContainer/Margin/LevelGrid" unique_id=1634366993]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+texture_normal = ExtResource("3_grjvw")
+texture_pressed = ExtResource("4_qyatu")
+texture_hover = ExtResource("5_u2vhb")
+texture_disabled = ExtResource("3_grjvw")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="SelectContainer/Margin/LevelGrid/Level 10" unique_id=458982857]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "10"
+label_settings = SubResource("LabelSettings_db4bp")
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Level 11" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=440983400]
+[node name="Level 11" type="TextureButton" parent="SelectContainer/Margin/LevelGrid" unique_id=1367702641]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-disabled = true
+texture_normal = ExtResource("3_grjvw")
+texture_pressed = ExtResource("4_qyatu")
+texture_hover = ExtResource("5_u2vhb")
+texture_disabled = ExtResource("3_grjvw")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="SelectContainer/Margin/LevelGrid/Level 11" unique_id=118511867]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "11"
+label_settings = SubResource("LabelSettings_db4bp")
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Level 12" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=458143537]
+[node name="Level 12" type="TextureButton" parent="SelectContainer/Margin/LevelGrid" unique_id=79702070]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-disabled = true
+texture_normal = ExtResource("3_grjvw")
+texture_pressed = ExtResource("4_qyatu")
+texture_hover = ExtResource("5_u2vhb")
+texture_disabled = ExtResource("3_grjvw")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="SelectContainer/Margin/LevelGrid/Level 12" unique_id=264833982]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "12"
-
-[node name="Level 13" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=546796996]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-disabled = true
-text = "13"
-
-[node name="Level 14" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=222978919]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-disabled = true
-text = "14"
-
-[node name="Level 15" type="Button" parent="Manager/PanelContainer/VBoxContainer/LevelGrid" unique_id=12332195]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-disabled = true
-text = "15"
-
-[node name="Back" type="Button" parent="Manager/PanelContainer/VBoxContainer" unique_id=827011405]
-custom_minimum_size = Vector2(300, 100)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-text = "Back"
+label_settings = SubResource("LabelSettings_db4bp")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="SceneTransition" parent="." unique_id=2061957532 instance=ExtResource("3_7i7v6")]
 visible = false
+layout_mode = 0
 
 [node name="Fade_Timer" type="Timer" parent="SceneTransition" unique_id=1407764905]
 wait_time = 0.3
 one_shot = true
 
-[connection signal="pressed" from="Manager/PanelContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]
 [connection signal="timeout" from="SceneTransition/Fade_Timer" to="." method="_on_fade_timer_timeout"]

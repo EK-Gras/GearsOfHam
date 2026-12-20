@@ -37,3 +37,13 @@ func _on_options_pressed() -> void:
 
 func _on_credits_pressed() -> void:
 	_transition("credits")
+
+func _on_exit_pressed() -> void:
+	if _busy:
+		return
+	
+	_busy = true
+	transition.show()
+	fade.play("Fade_In")
+	await fade.animation_finished
+	get_tree().quit()
