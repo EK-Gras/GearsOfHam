@@ -5,10 +5,16 @@
 [ext_resource type="Script" uid="uid://bf38648i2hh4n" path="res://Scripts/GearLogics/win_goal.gd" id="3_rxtma"]
 [ext_resource type="PackedScene" uid="uid://wyquptjadbo2" path="res://Scenes/UI Scenes/LevelLayout.tscn" id="4_bgnfb"]
 [ext_resource type="Script" uid="uid://bly17yetgy83j" path="res://Scripts/UI Scripts/gear_board.gd" id="5_pomu1"]
+[ext_resource type="Texture2D" uid="uid://7wsilsfgf7ob" path="res://Resources/UIAssets/GearLevelUI/Interface_Gameplay_InventoryButton_8Gear_Unselected.png" id="5_waagx"]
+[ext_resource type="Texture2D" uid="uid://ch70uw7ulse2w" path="res://Resources/UIAssets/GearLevelUI/Interface_Gameplay_InventoryButton_8Gear_Hovered.png" id="6_3mt8x"]
 [ext_resource type="Script" uid="uid://18fa8xg0udt2" path="res://Scripts/GearLogics/starter_gear.gd" id="6_v0f15"]
 [ext_resource type="Script" uid="uid://dkq8vjko5iyd5" path="res://Scripts/GearLogics/target_gear.gd" id="7_6lk1x"]
+[ext_resource type="Texture2D" uid="uid://cbcka1fdfydnn" path="res://Resources/UIAssets/GearLevelUI/Interface_Gameplay_InventoryButton_16Gear_Unselected.png" id="7_bbmlk"]
 [ext_resource type="PackedScene" uid="uid://ct8hoayjc28rk" path="res://Scenes/UI Scenes/Menus/PauseMenu.tscn" id="8_3mt8x"]
+[ext_resource type="Texture2D" uid="uid://dnlnxp24chp05" path="res://Resources/UIAssets/GearLevelUI/Interface_Gameplay_InventoryButton_16Gear_Hovered.png" id="8_w0lfm"]
 [ext_resource type="PackedScene" uid="uid://bslnh446hi4lb" path="res://Scenes/UI Scenes/Menus/Transition/SceneTransition.tscn" id="9_bbmlk"]
+[ext_resource type="Texture2D" uid="uid://m64ijg72x8bq" path="res://Resources/UIAssets/GearLevelUI/Interface_Gameplay_InventoryButton_Belt_Unselected.png" id="9_d1q07"]
+[ext_resource type="Texture2D" uid="uid://dw106ontq1x2x" path="res://Resources/UIAssets/GearLevelUI/Interface_Gameplay_InventoryButton_Belt_Unselected copy.png" id="10_fy655"]
 
 [sub_resource type="Resource" id="Resource_ca5bt"]
 script = ExtResource("3_rxtma")
@@ -45,20 +51,36 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 
 [node name="InventoryGear" parent="UI/EverythingElse/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="0" unique_id=760405114]
+disabled = false
+texture_normal = ExtResource("5_waagx")
+texture_pressed = ExtResource("6_3mt8x")
+texture_hover = ExtResource("6_3mt8x")
 teeth = 8
 count = 1
 
 [node name="InventoryGear2" parent="UI/EverythingElse/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="1" unique_id=1599635414]
+disabled = false
+texture_normal = ExtResource("7_bbmlk")
+texture_pressed = ExtResource("8_w0lfm")
+texture_hover = ExtResource("8_w0lfm")
 teeth = 16
 count = 1
 
 [node name="InventoryGear3" parent="UI/EverythingElse/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="2" unique_id=269607932]
+disabled = false
+texture_normal = ExtResource("9_d1q07")
+texture_pressed = ExtResource("10_fy655")
+texture_hover = ExtResource("10_fy655")
 kind = 1
 teeth = 16
 count = 1
 
 [node name="InventoryGear4" parent="UI/EverythingElse/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="3" unique_id=548293100]
 visible = false
+disabled = false
+texture_normal = ExtResource("9_d1q07")
+texture_pressed = ExtResource("10_fy655")
+texture_hover = ExtResource("10_fy655")
 kind = 1
 count = 4
 
@@ -115,21 +137,21 @@ inventory = NodePath("../UI/EverythingElse/Inventory Panel")
 metadata/_custom_type_script = "uid://bly17yetgy83j"
 
 [node name="StarterGear" type="Node2D" parent="GearBoard" unique_id=638667661]
-position = Vector2(1182, 381)
+position = Vector2(984, 165)
 script = ExtResource("6_v0f15")
 target_rpm = 60.0
 color = Color(0.96862745, 0.5803922, 0.11372549, 1)
 metadata/_custom_type_script = "uid://18fa8xg0udt2"
 
 [node name="TargetGear" type="Node2D" parent="GearBoard" unique_id=1306182305]
-position = Vector2(1002, 469)
+position = Vector2(723, 309)
 script = ExtResource("7_6lk1x")
 color = Color(0.15294118, 0.6666667, 0.88235295, 1)
 show_teethnum = false
 metadata/_custom_type_script = "uid://dkq8vjko5iyd5"
 
 [node name="TargetGear2" type="Node2D" parent="GearBoard" unique_id=805809809]
-position = Vector2(1271, 731)
+position = Vector2(1217, 801)
 script = ExtResource("7_6lk1x")
 teeth = 12
 color = Color(0.15294118, 0.6666667, 0.88235295, 1)
@@ -137,7 +159,7 @@ show_teethnum = false
 metadata/_custom_type_script = "uid://dkq8vjko5iyd5"
 
 [node name="TargetGear3" type="Node2D" parent="GearBoard" unique_id=1115610507]
-position = Vector2(1557, 466)
+position = Vector2(1702, 318)
 script = ExtResource("7_6lk1x")
 color = Color(0.15294118, 0.6666667, 0.88235295, 1)
 show_teethnum = false
