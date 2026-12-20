@@ -71,16 +71,16 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 2.0
-theme_override_constants/margin_left = 320
+theme_override_constants/margin_left = 400
 theme_override_constants/margin_top = 128
-theme_override_constants/margin_right = 320
+theme_override_constants/margin_right = 400
 theme_override_constants/margin_bottom = 128
 
 [node name="LevelGrid" type="GridContainer" parent="SelectContainer/Margin" unique_id=1946146545]
 layout_mode = 2
 theme_override_constants/h_separation = 53
 theme_override_constants/v_separation = 34
-columns = 6
+columns = 5
 
 [node name="Level 1" type="TextureButton" parent="SelectContainer/Margin/LevelGrid" unique_id=1953750200]
 layout_mode = 2
@@ -308,52 +308,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "10"
-label_settings = SubResource("LabelSettings_db4bp")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Level 11" type="TextureButton" parent="SelectContainer/Margin/LevelGrid" unique_id=1367702641]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-texture_normal = ExtResource("3_grjvw")
-texture_pressed = ExtResource("4_qyatu")
-texture_hover = ExtResource("5_u2vhb")
-texture_disabled = ExtResource("3_grjvw")
-ignore_texture_size = true
-stretch_mode = 3
-
-[node name="Label" type="Label" parent="SelectContainer/Margin/LevelGrid/Level 11" unique_id=118511867]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "11"
-label_settings = SubResource("LabelSettings_db4bp")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Level 12" type="TextureButton" parent="SelectContainer/Margin/LevelGrid" unique_id=79702070]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-texture_normal = ExtResource("3_grjvw")
-texture_pressed = ExtResource("4_qyatu")
-texture_hover = ExtResource("5_u2vhb")
-texture_disabled = ExtResource("3_grjvw")
-ignore_texture_size = true
-stretch_mode = 3
-
-[node name="Label" type="Label" parent="SelectContainer/Margin/LevelGrid/Level 12" unique_id=264833982]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "12"
 label_settings = SubResource("LabelSettings_db4bp")
 horizontal_alignment = 1
 vertical_alignment = 1

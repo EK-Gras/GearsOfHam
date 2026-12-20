@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://jjvta4j4ou8w"]
 
 [ext_resource type="Script" uid="uid://balvaewsqor1c" path="res://Scripts/UI Scripts/options_menu.gd" id="1_vsofd"]
+[ext_resource type="Texture2D" uid="uid://dp510503vd3pc" path="res://Resources/UIAssets/BG_Menus.png" id="2_ariv1"]
 [ext_resource type="PackedScene" uid="uid://bslnh446hi4lb" path="res://Scenes/UI Scenes/Menus/Transition/SceneTransition.tscn" id="2_hhj4g"]
 [ext_resource type="Theme" uid="uid://58elhy7huw0d" path="res://Resources/MenuTheme.tres" id="3_c80n6"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kcf6t"]
-bg_color = Color(0.63529414, 1, 0.92156863, 1)
+[ext_resource type="Texture2D" uid="uid://dh4nrwl3dn6eu" path="res://Resources/UIAssets/OptionsMenu/Interface_Options_Panel.png" id="3_hq41c"]
+[ext_resource type="Texture2D" uid="uid://bhqhj2obl07xc" path="res://Resources/UIAssets/MainMenu/Interface_TitleScreen_CloseGameButton.png" id="4_3eqj5"]
+[ext_resource type="Texture2D" uid="uid://4502mg3q7fxx" path="res://Resources/UIAssets/MainMenu/Interface_TitleScreen_CloseGameButton_Hovered.png" id="5_ariv1"]
+[ext_resource type="Texture2D" uid="uid://cdq0ct1jsuk2n" path="res://Resources/UIAssets/MainMenu/Interface_TitleScreen_CloseGameButton_Selected.png" id="6_u4qwc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wctwt"]
 content_margin_left = 4.0
@@ -50,9 +52,10 @@ corner_detail = 6
 [node name="OptionsMenu" type="Node2D" unique_id=1005753432]
 script = ExtResource("1_vsofd")
 
-[node name="Background" type="ColorRect" parent="." unique_id=1107608788]
+[node name="Background" type="TextureRect" parent="." unique_id=1639180848]
 offset_right = 1920.0
 offset_bottom = 1080.0
+texture = ExtResource("2_ariv1")
 
 [node name="Manager" type="Control" parent="." unique_id=269407231]
 layout_mode = 3
@@ -65,7 +68,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("3_c80n6")
 
-[node name="PanelContainer" type="PanelContainer" parent="Manager" unique_id=603286345]
+[node name="PanelContainer" type="TextureRect" parent="Manager" unique_id=528720176]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -76,21 +79,21 @@ offset_right = -320.0
 offset_bottom = -120.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_kcf6t")
+texture = ExtResource("3_hq41c")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Manager/PanelContainer" unique_id=601647010]
-layout_mode = 2
+layout_mode = 0
+offset_left = 395.0
+offset_top = 81.0
+offset_right = 884.0
+offset_bottom = 751.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_constants/separation = 45
 
-[node name="Title" type="RichTextLabel" parent="Manager/PanelContainer/VBoxContainer" unique_id=399261683]
+[node name="Control" type="Control" parent="Manager/PanelContainer/VBoxContainer" unique_id=482854820]
 layout_mode = 2
-theme_type_variation = &"RichTextTitle"
-text = "Options"
-fit_content = true
-scroll_active = false
-autowrap_mode = 0
+size_flags_vertical = 3
 
 [node name="MasterVolume" type="RichTextLabel" parent="Manager/PanelContainer/VBoxContainer" unique_id=16815296]
 layout_mode = 2
@@ -161,12 +164,13 @@ fit_content = true
 scroll_active = false
 horizontal_alignment = 1
 
-[node name="Back" type="Button" parent="Manager/PanelContainer/VBoxContainer" unique_id=1808420891]
-custom_minimum_size = Vector2(300, 100)
+[node name="Back" type="TextureButton" parent="Manager/PanelContainer/VBoxContainer" unique_id=1799978287]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
-text = "Back"
+texture_normal = ExtResource("4_3eqj5")
+texture_pressed = ExtResource("5_ariv1")
+texture_hover = ExtResource("6_u4qwc")
 
 [node name="SceneTransition" parent="." unique_id=2061957532 instance=ExtResource("2_hhj4g")]
 visible = false

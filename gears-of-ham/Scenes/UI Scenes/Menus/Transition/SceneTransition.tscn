@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://bslnh446hi4lb"]
 
-[ext_resource type="Theme" uid="uid://58elhy7huw0d" path="res://Resources/MenuTheme.tres" id="1_ndjkf"]
+[ext_resource type="Texture2D" uid="uid://clyr2ibvmkxls" path="res://Resources/UIAssets/Interface_General_ShortButton_Unselected.png" id="2_l1o0d"]
 [ext_resource type="Script" uid="uid://cm2w138jacsxb" path="res://Scripts/UI Scripts/level_complete_screen.gd" id="2_uw80c"]
+[ext_resource type="Texture2D" uid="uid://b5lrxrelgfc3v" path="res://Resources/UIAssets/Interface_General_ShortButton_Selected.png" id="3_10q47"]
+[ext_resource type="Texture2D" uid="uid://dtxus4yxck8tn" path="res://Resources/UIAssets/Interface_General_ShortButton_Hovered.png" id="4_xtlkg"]
+[ext_resource type="LabelSettings" uid="uid://dqvbc5pgr6wee" path="res://Resources/WhiteLabelSettings.tres" id="5_moina"]
 
 [sub_resource type="Animation" id="Animation_tas37"]
 resource_name = "Fade_In"
@@ -139,25 +142,91 @@ libraries/ = SubResource("AnimationLibrary_uw80c")
 layout_mode = 0
 offset_left = -900.0
 offset_top = 576.0
-offset_right = -200.0
+offset_right = -99.0
 offset_bottom = 956.0
 theme_override_constants/separation = 40
 script = ExtResource("2_uw80c")
 
-[node name="Replay" type="Button" parent="ButtonContainer" unique_id=1069498043]
+[node name="Replay" type="TextureButton" parent="ButtonContainer" unique_id=2072176964]
 custom_minimum_size = Vector2(700, 100)
 layout_mode = 2
-theme = ExtResource("1_ndjkf")
-text = "Replay"
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture_normal = ExtResource("2_l1o0d")
+texture_pressed = ExtResource("3_10q47")
+texture_hover = ExtResource("4_xtlkg")
+texture_focused = ExtResource("3_10q47")
 
-[node name="Level Select" type="Button" parent="ButtonContainer" unique_id=2100044902]
-custom_minimum_size = Vector2(700, 100)
-layout_mode = 2
-theme = ExtResource("1_ndjkf")
-text = "Level Select"
+[node name="MarginContainer" type="MarginContainer" parent="ButtonContainer/Replay" unique_id=1961260980]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
 
-[node name="MainMenu" type="Button" parent="ButtonContainer" unique_id=1772469473]
+[node name="Label" type="Label" parent="ButtonContainer/Replay/MarginContainer" unique_id=1772535868]
+layout_mode = 2
+size_flags_vertical = 1
+text = "REPLAY"
+label_settings = ExtResource("5_moina")
+
+[node name="LevelSelect" type="TextureButton" parent="ButtonContainer" unique_id=1709191813]
 custom_minimum_size = Vector2(700, 100)
 layout_mode = 2
-theme = ExtResource("1_ndjkf")
-text = "Main Menu"
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture_normal = ExtResource("2_l1o0d")
+texture_pressed = ExtResource("3_10q47")
+texture_hover = ExtResource("4_xtlkg")
+texture_focused = ExtResource("3_10q47")
+
+[node name="MarginContainer" type="MarginContainer" parent="ButtonContainer/LevelSelect" unique_id=673654243]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Label" type="Label" parent="ButtonContainer/LevelSelect/MarginContainer" unique_id=977605545]
+layout_mode = 2
+size_flags_vertical = 1
+text = "LEVEL SELECT"
+label_settings = ExtResource("5_moina")
+
+[node name="MainMenu" type="TextureButton" parent="ButtonContainer" unique_id=2050576553]
+custom_minimum_size = Vector2(700, 100)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture_normal = ExtResource("2_l1o0d")
+texture_pressed = ExtResource("3_10q47")
+texture_hover = ExtResource("4_xtlkg")
+texture_focused = ExtResource("3_10q47")
+
+[node name="MarginContainer" type="MarginContainer" parent="ButtonContainer/MainMenu" unique_id=19604851]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Label" type="Label" parent="ButtonContainer/MainMenu/MarginContainer" unique_id=142219086]
+layout_mode = 2
+size_flags_vertical = 1
+text = "MAIN MENU"
+label_settings = ExtResource("5_moina")

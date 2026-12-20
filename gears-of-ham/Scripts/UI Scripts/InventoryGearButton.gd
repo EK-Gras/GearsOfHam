@@ -2,8 +2,7 @@
 class_name InventoryGearButton extends Control
 
 @onready var inventory_button: InventoryGearButton = $"."
-@onready var gear_teeth_display: RichTextLabel = $"MarginContainer/VBoxContainer/Gear Teeth Display"
-@onready var gear_count: RichTextLabel = $"MarginContainer/VBoxContainer/Gear Count"
+@onready var gear_count: Label = %"Gear Count"
 
 signal spawn_requested(button: InventoryGearButton)
 
@@ -57,7 +56,6 @@ func _refresh() -> void:
 	apply_gear_textures()
 	apply_conveyor_texture()
 	
-	gear_teeth_display.text = str(teeth) if kind == Kind.GEAR else "BELT"
 	gear_count.text = "x%d" % count
 	inventory_button.disabled = count <= 0
 

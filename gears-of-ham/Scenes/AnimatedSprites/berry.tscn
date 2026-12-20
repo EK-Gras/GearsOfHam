@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://c4v606n3vl25t"]
+
+[ext_resource type="Texture2D" uid="uid://bkqxjg3ifcn4d" path="res://Resources/HampterAssets/strawberry door frame 2/Timeline 1_0000.png" id="1_eqgaq"]
+[ext_resource type="Texture2D" uid="uid://bv0oyfye7e4bw" path="res://Resources/HampterAssets/strawberry door frame 2/Timeline 1_0001.png" id="2_esswi"]
+[ext_resource type="Texture2D" uid="uid://bsgadyhyr0uhg" path="res://Resources/HampterAssets/strawberry door frame 2/Timeline 1_0002.png" id="3_puqim"]
+[ext_resource type="Texture2D" uid="uid://cfxkfcwp2a247" path="res://Resources/HampterAssets/strawberry door frame 2/Timeline 1_0003.png" id="4_ocdau"]
+[ext_resource type="Texture2D" uid="uid://cnxwuspw6c5yu" path="res://Resources/HampterAssets/strawberry door frame 2/Timeline 1_0004.png" id="5_7xilg"]
+[ext_resource type="Texture2D" uid="uid://c5rlxdp1b5sr" path="res://Resources/HampterAssets/strawberry door frame 2/Timeline 1_0005.png" id="6_kpie3"]
+[ext_resource type="Texture2D" uid="uid://cbrdgfu5q016" path="res://Resources/HampterAssets/strawberry door frame 2/Timeline 1_0006.png" id="7_rfhhk"]
+[ext_resource type="Texture2D" uid="uid://c0nkntqmk5vf7" path="res://Resources/HampterAssets/strawberry door frame 2/Timeline 1_0007.png" id="8_ic8nf"]
+[ext_resource type="Texture2D" uid="uid://cmifgdhp4edmy" path="res://Resources/HampterAssets/strawberry door frame 2/Timeline 1_0008.png" id="9_upjrx"]
+[ext_resource type="Texture2D" uid="uid://da7662da6xhsl" path="res://Resources/HampterAssets/strawberry door frame 2/Timeline 1_0009.png" id="10_pfgbb"]
+[ext_resource type="Texture2D" uid="uid://do0y1hit60740" path="res://Resources/HampterAssets/strawberry door frame 2/Timeline 1_0010.png" id="11_hj3gb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_23e61"]
+atlas = ExtResource("1_eqgaq")
+region = Rect2(0, 0, 700, 700)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d3em0"]
+atlas = ExtResource("2_esswi")
+region = Rect2(0, 0, 700, 700)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jyl6f"]
+atlas = ExtResource("3_puqim")
+region = Rect2(0, 0, 700, 700)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n0w57"]
+atlas = ExtResource("4_ocdau")
+region = Rect2(0, 0, 700, 700)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ncl8"]
+atlas = ExtResource("5_7xilg")
+region = Rect2(0, 0, 700, 700)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3jsjq"]
+atlas = ExtResource("6_kpie3")
+region = Rect2(0, 0, 700, 700)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgr7u"]
+atlas = ExtResource("7_rfhhk")
+region = Rect2(0, 0, 700, 700)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6w5c"]
+atlas = ExtResource("8_ic8nf")
+region = Rect2(0, 0, 700, 700)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thimk"]
+atlas = ExtResource("9_upjrx")
+region = Rect2(0, 0, 700, 700)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1uqsn"]
+atlas = ExtResource("10_pfgbb")
+region = Rect2(0, 0, 700, 700)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3obq"]
+atlas = ExtResource("11_hj3gb")
+region = Rect2(0, 0, 700, 700)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kf2yg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_23e61")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d3em0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jyl6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n0w57")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ncl8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3jsjq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lgr7u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r6w5c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thimk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1uqsn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i3obq")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 15.0
+}]
+
+[node name="Berry" type="AnimatedSprite2D" unique_id=1499174640]
+sprite_frames = SubResource("SpriteFrames_kf2yg")
+frame = 10
+frame_progress = 1.0

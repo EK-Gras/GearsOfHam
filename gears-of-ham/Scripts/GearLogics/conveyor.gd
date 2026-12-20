@@ -34,7 +34,7 @@ var drag_point := Vector2.ZERO # INITIAL DRAG POSITION
 var previous_gear: Gear = null
 
 func _init() -> void:
-	z_index = 1
+	z_index = 0
 
 # ============
 # END HANDLING

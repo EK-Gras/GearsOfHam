@@ -3,85 +3,23 @@
 [ext_resource type="Theme" uid="uid://58elhy7huw0d" path="res://Resources/MenuTheme.tres" id="1_7r0sg"]
 [ext_resource type="PackedScene" uid="uid://dh2gmsyn1j8mh" path="res://Scenes/UI Scenes/Inventory Gear.tscn" id="1_p8kwh"]
 [ext_resource type="Script" uid="uid://cmq1hcmajnhcp" path="res://Scripts/UI Scripts/level_layout.gd" id="1_qq6tr"]
-[ext_resource type="Texture2D" uid="uid://bkk0irqdmw7kw" path="res://icon.svg" id="3_2hvmx"]
+[ext_resource type="Texture2D" uid="uid://18xaaikc4osr" path="res://Resources/UIAssets/GearLevelUI/hd_ham_ham_SPACE_glasses_off.png" id="2_hfbpc"]
 [ext_resource type="Texture2D" uid="uid://uusb26at14wo" path="res://Resources/UIAssets/GearLevelUI/Interface_Gameplay_InventoryPanel.png" id="3_db4bp"]
 [ext_resource type="Texture2D" uid="uid://cle7r7sy2pi8j" path="res://Resources/UIAssets/GearLevelUI/Interface_Gameplay_LevelBanner.png" id="4_vf8m8"]
 [ext_resource type="Texture2D" uid="uid://bg0phx667t2ts" path="res://Resources/UIAssets/GearLevelUI/Interface_Gameplay_PrevBestBanner.png" id="5_hfbpc"]
+[ext_resource type="Texture2D" uid="uid://bc8bpic4n1bqx" path="res://Resources/UIAssets/GearLevelUI/Interface_LevelClear_Decal.png" id="6_jlod8"]
+[ext_resource type="Texture2D" uid="uid://bfgdfyndtsoh" path="res://Resources/UIAssets/GearLevelUI/Interface_Gameplay_Star_Uncollected.png" id="8_jlod8"]
+[ext_resource type="Texture2D" uid="uid://bhx36ert7woe8" path="res://Resources/UIAssets/LevelSelectMenu/Interface_LevelSelect_Panel.png" id="9_y4bh6"]
+[ext_resource type="Texture2D" uid="uid://cga2lfs84bfyx" path="res://Resources/UIAssets/GearLevelUI/Interface_Gameplay_Star_Collected.png" id="10_ucypk"]
+[ext_resource type="PackedScene" uid="uid://blpnnlppxkqa3" path="res://Scenes/AnimatedSprites/level_clear_anim.tscn" id="12_ucypk"]
 
-[sub_resource type="Animation" id="Animation_2hvmx"]
+[sub_resource type="Animation" id="Animation_y4bh6"]
 resource_name = "LevelComplete"
-length = 0.4
+length = 2.5000000000000004
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("EverythingElse/Inventory Panel:visible")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("EverythingElse/BestPanel:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(0, 152), Vector2(0, 400)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("EverythingElse/StarAward:visible")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.33333334),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("EverythingElse/ClearedText:visible")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.33333334),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
-
-[sub_resource type="Animation" id="Animation_ovdsy"]
-resource_name = "LevelCompleteTransition"
-length = 0.3
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("EverythingElse:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(0, 0), Vector2(-600, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_87mv4"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("EverythingElse/Inventory Panel:visible")
+tracks/0/path = NodePath("EverythingElse/InventoryBackground/GearMenuBG/ClearedContainer:visible")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -93,57 +31,157 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("EverythingElse/BestPanel:position")
+tracks/1/path = NodePath("EverythingElse/InventoryBackground/GearMenuBG/ClearedContainer/ClearedText:visible")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 152)]
+"update": 1,
+"values": [true]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("EverythingElse/StarAward:visible")
+tracks/2/path = NodePath("EverythingElse/InventoryBackground/GearMenuBG/Inventory Panel:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.03333336, 0.26666668),
+"transitions": PackedFloat32Array(1, 0.10881896),
+"update": 0,
+"values": [Vector2(0, 276), Vector2(-1000, 276)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("LevelClearAnim:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.033333335, 0.06666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(995, -517), Vector2(995, 500)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("LevelClearAnim:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 1.6333333, 2.5),
+"transitions": PackedFloat32Array(1, 1, 2.8284266, 19.698256),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("LevelClearAnim:animation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(7.450581e-09),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"default"]
+}
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("LevelClearAnim")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"", 1.0, false],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_ucypk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EverythingElse/InventoryBackground/GearMenuBG/ClearedContainer:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EverythingElse/InventoryBackground/GearMenuBG/ClearedContainer/ClearedText:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EverythingElse/InventoryBackground/GearMenuBG/Inventory Panel:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
+"update": 0,
+"values": [Vector2(0, 276)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("EverythingElse/ClearedText:visible")
+tracks/3/path = NodePath("LevelClearAnim:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
+"update": 0,
+"values": [Vector2(995, -517)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("EverythingElse:position")
+tracks/4/path = NodePath("LevelClearAnim:modulate")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 0)]
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("LevelClearAnim:animation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"default"]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_87mv4"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_140ke"]
 _data = {
-&"LevelComplete": SubResource("Animation_2hvmx"),
-&"LevelCompleteTransition": SubResource("Animation_ovdsy"),
-&"RESET": SubResource("Animation_87mv4")
+&"LevelComplete": SubResource("Animation_y4bh6"),
+&"RESET": SubResource("Animation_ucypk")
 }
 
 [node name="LevelLayout" type="Control" unique_id=1468897536]
@@ -157,13 +195,14 @@ script = ExtResource("1_qq6tr")
 level_number = 1
 prev_best_gears = 4
 
-[node name="Background" type="ColorRect" parent="." unique_id=1537980493]
+[node name="Background" type="TextureRect" parent="." unique_id=187607442]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("2_hfbpc")
 
 [node name="EverythingElse" type="Control" parent="." unique_id=751372118]
 anchors_preset = 0
@@ -172,8 +211,8 @@ offset_bottom = 40.0
 
 [node name="InventoryBackground" type="MarginContainer" parent="EverythingElse" unique_id=1567595252]
 layout_mode = 0
-offset_right = 520.0
-offset_bottom = 1080.0
+offset_right = 579.0
+offset_bottom = 1081.0
 theme = ExtResource("1_7r0sg")
 theme_override_constants/margin_left = 32
 theme_override_constants/margin_top = 0
@@ -185,36 +224,35 @@ custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 texture = ExtResource("3_db4bp")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="EverythingElse/InventoryBackground/GearMenuBG" unique_id=1151276271]
+[node name="LevelTitleBG" type="TextureRect" parent="EverythingElse/InventoryBackground/GearMenuBG" unique_id=1389191095]
+layout_mode = 0
+offset_top = 47.0
+offset_right = 515.0
+offset_bottom = 196.0
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+texture = ExtResource("4_vf8m8")
+stretch_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="EverythingElse/InventoryBackground/GearMenuBG/LevelTitleBG" unique_id=922038520]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
+anchor_left = -0.056
+anchor_top = -0.35500002
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 28.84
+offset_top = 42.955
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 32
 
-[node name="Background" type="TextureRect" parent="EverythingElse/InventoryBackground/GearMenuBG/VBoxContainer" unique_id=1389191095]
+[node name="LevelTitle" type="RichTextLabel" parent="EverythingElse/InventoryBackground/GearMenuBG/LevelTitleBG/MarginContainer" unique_id=1243269598]
+unique_name_in_owner = true
 layout_mode = 2
-texture = ExtResource("4_vf8m8")
-
-[node name="LevelNumber" type="RichTextLabel" parent="EverythingElse/InventoryBackground/GearMenuBG/VBoxContainer/Background" unique_id=1073483856]
-layout_mode = 0
-offset_right = 400.0
-offset_bottom = 55.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("1_7r0sg")
-text = "Level 1"
-fit_content = true
-scroll_active = false
-
-[node name="LevelTitle" type="RichTextLabel" parent="EverythingElse/InventoryBackground/GearMenuBG/VBoxContainer/Background" unique_id=1243269598]
-layout_mode = 0
-offset_top = 59.0
-offset_right = 400.0
-offset_bottom = 87.0
-grow_horizontal = 2
-grow_vertical = 2
 theme = ExtResource("1_7r0sg")
 theme_override_font_sizes/normal_font_size = 20
 text = "\"Transmission\""
@@ -222,142 +260,135 @@ fit_content = true
 scroll_active = false
 vertical_alignment = 1
 
-[node name="Background2" type="TextureRect" parent="EverythingElse/InventoryBackground/GearMenuBG/VBoxContainer" unique_id=775904415]
-custom_minimum_size = Vector2(0, 30)
-layout_mode = 2
-texture = ExtResource("5_hfbpc")
-
-[node name="PrevBest" type="RichTextLabel" parent="EverythingElse/InventoryBackground/GearMenuBG/VBoxContainer/Background2" unique_id=947214195]
+[node name="Inventory Panel" type="VBoxContainer" parent="EverythingElse/InventoryBackground/GearMenuBG" unique_id=1506134905]
 layout_mode = 0
-offset_right = 396.0
-offset_bottom = 40.0
-theme = ExtResource("1_7r0sg")
-theme_override_font_sizes/normal_font_size = 20
-text = "PREV. BEST:					4 GEARS"
-fit_content = true
-scroll_active = false
-vertical_alignment = 1
-
-[node name="StarPlaceholder" type="TextureRect" parent="EverythingElse/InventoryBackground/GearMenuBG/VBoxContainer/Background2" unique_id=1071294877]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -36.0
-offset_top = -16.0
-offset_right = -4.0
-offset_bottom = 16.0
-grow_horizontal = 0
-grow_vertical = 2
-texture = ExtResource("3_2hvmx")
-expand_mode = 1
-
-[node name="LevelTitlePanel" type="MarginContainer" parent="EverythingElse" unique_id=1873079441]
-layout_mode = 0
-offset_top = 24.0
-offset_right = 520.0
-offset_bottom = 136.0
-theme_override_constants/margin_left = 60
-theme_override_constants/margin_top = 0
-theme_override_constants/margin_right = 60
-theme_override_constants/margin_bottom = 0
-
-[node name="BestPanel" type="MarginContainer" parent="EverythingElse" unique_id=1815947394]
-layout_mode = 0
-offset_top = 152.0
-offset_right = 520.0
-offset_bottom = 191.99985
-theme_override_constants/margin_left = 60
-theme_override_constants/margin_top = 0
-theme_override_constants/margin_right = 60
-theme_override_constants/margin_bottom = 0
-
-[node name="StarAward" type="MarginContainer" parent="EverythingElse" unique_id=1506306095]
-visible = false
-layout_mode = 0
-offset_top = 280.0
-offset_right = 520.0
-offset_bottom = 384.0
-theme_override_constants/margin_left = 60
-theme_override_constants/margin_top = 0
-theme_override_constants/margin_right = 60
-theme_override_constants/margin_bottom = 0
-
-[node name="Background" type="ColorRect" parent="EverythingElse/StarAward" unique_id=1633466417]
-custom_minimum_size = Vector2(0, 30)
-layout_mode = 2
-color = Color(0.92941177, 0.11764706, 0.4745098, 1)
-
-[node name="PrevBest" type="RichTextLabel" parent="EverythingElse/StarAward/Background" unique_id=766394991]
-layout_mode = 0
-offset_right = 396.0
-offset_bottom = 104.0
-theme = ExtResource("1_7r0sg")
-theme_override_font_sizes/normal_font_size = 30
-text = "USING: 	2 GEARS"
-fit_content = true
-scroll_active = false
-vertical_alignment = 1
-
-[node name="StarPlaceholder" type="TextureRect" parent="EverythingElse/StarAward/Background" unique_id=1236396601]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -76.0
-offset_top = -28.0
-offset_right = -12.0
-offset_bottom = 32.0
-grow_horizontal = 0
-grow_vertical = 2
-texture = ExtResource("3_2hvmx")
-expand_mode = 1
-
-[node name="ClearedText" type="RichTextLabel" parent="EverythingElse" unique_id=1470072588]
-visible = false
-layout_mode = 0
-offset_left = 8.000001
-offset_top = 192.0
-offset_right = 496.0
-offset_bottom = 320.0
-rotation = -0.14934614
-theme = ExtResource("1_7r0sg")
-theme_override_font_sizes/normal_font_size = 80
-text = "CLEARED!"
-fit_content = true
-scroll_active = false
-
-[node name="Inventory Panel" type="VBoxContainer" parent="EverythingElse" unique_id=1506134905]
-layout_mode = 0
-offset_left = 62.0
-offset_top = 232.0
-offset_right = 448.0
-offset_bottom = 975.0
+offset_top = 276.0
+offset_right = 515.0
+offset_bottom = 876.0
+size_flags_vertical = 3
+size_flags_stretch_ratio = 32.0
 theme_override_constants/separation = 48
 
-[node name="InventoryGear" parent="EverythingElse/Inventory Panel" unique_id=760405114 instance=ExtResource("1_p8kwh")]
+[node name="InventoryGear" parent="EverythingElse/InventoryBackground/GearMenuBG/Inventory Panel" unique_id=760405114 instance=ExtResource("1_p8kwh")]
 layout_mode = 2
 size_flags_vertical = 3
 disabled = true
 
-[node name="InventoryGear2" parent="EverythingElse/Inventory Panel" unique_id=1599635414 instance=ExtResource("1_p8kwh")]
+[node name="InventoryGear2" parent="EverythingElse/InventoryBackground/GearMenuBG/Inventory Panel" unique_id=1599635414 instance=ExtResource("1_p8kwh")]
 layout_mode = 2
 size_flags_vertical = 3
 disabled = true
 
-[node name="InventoryGear3" parent="EverythingElse/Inventory Panel" unique_id=269607932 instance=ExtResource("1_p8kwh")]
+[node name="InventoryGear3" parent="EverythingElse/InventoryBackground/GearMenuBG/Inventory Panel" unique_id=269607932 instance=ExtResource("1_p8kwh")]
 layout_mode = 2
 size_flags_vertical = 3
 disabled = true
 
-[node name="InventoryGear4" parent="EverythingElse/Inventory Panel" unique_id=548293100 instance=ExtResource("1_p8kwh")]
+[node name="InventoryGear4" parent="EverythingElse/InventoryBackground/GearMenuBG/Inventory Panel" unique_id=548293100 instance=ExtResource("1_p8kwh")]
 layout_mode = 2
 size_flags_vertical = 3
 disabled = true
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=223553844]
-libraries/ = SubResource("AnimationLibrary_87mv4")
+[node name="ClearedContainer" type="Control" parent="EverythingElse/InventoryBackground/GearMenuBG" unique_id=1976670693]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -257.5
+offset_top = 310.0
+offset_right = 257.5
+offset_bottom = 310.0
+grow_horizontal = 2
+
+[node name="ClearedText" type="TextureRect" parent="EverythingElse/InventoryBackground/GearMenuBG/ClearedContainer" unique_id=1923620469]
+visible = false
+layout_mode = 0
+offset_left = -24.0
+offset_top = 51.0
+offset_right = 537.0
+offset_bottom = 212.0
+rotation = -0.14934614
+theme = ExtResource("1_7r0sg")
+texture = ExtResource("6_jlod8")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="EverythingElse/InventoryBackground/GearMenuBG" unique_id=1151276271]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control2" type="Control" parent="EverythingElse/InventoryBackground/GearMenuBG/VBoxContainer" unique_id=1031432167]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BestBackground" type="TextureRect" parent="EverythingElse/InventoryBackground/GearMenuBG/VBoxContainer" unique_id=775904415]
+visible = false
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+texture = ExtResource("5_hfbpc")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="EverythingElse/InventoryBackground/GearMenuBG/VBoxContainer/BestBackground" unique_id=738574238]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="EverythingElse/InventoryBackground/GearMenuBG/VBoxContainer/BestBackground/HBoxContainer" unique_id=2101855008]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PrevBest" type="RichTextLabel" parent="EverythingElse/InventoryBackground/GearMenuBG/VBoxContainer/BestBackground/HBoxContainer/MarginContainer" unique_id=668084238]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="StarPlaceholder" type="TextureRect" parent="EverythingElse/InventoryBackground/GearMenuBG/VBoxContainer/BestBackground/HBoxContainer" unique_id=1038324441]
+layout_mode = 2
+texture = ExtResource("8_jlod8")
+stretch_mode = 5
+
+[node name="StarAward" type="TextureRect" parent="EverythingElse/InventoryBackground/GearMenuBG/VBoxContainer" unique_id=1588572590]
+visible = false
+layout_mode = 2
+texture = ExtResource("9_y4bh6")
+expand_mode = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="EverythingElse/InventoryBackground/GearMenuBG/VBoxContainer/StarAward" unique_id=1325155971]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CompletionVsBestRichLabel" type="RichTextLabel" parent="EverythingElse/InventoryBackground/GearMenuBG/VBoxContainer/StarAward/HBoxContainer" unique_id=923421951]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="EverythingElse/InventoryBackground/GearMenuBG/VBoxContainer/StarAward/HBoxContainer" unique_id=565844386]
+layout_mode = 2
+
+[node name="StarAward" type="TextureRect" parent="EverythingElse/InventoryBackground/GearMenuBG/VBoxContainer/StarAward/HBoxContainer/MarginContainer" unique_id=2001372126]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("10_ucypk")
+expand_mode = 3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2053773218]
+libraries/ = SubResource("AnimationLibrary_140ke")
+
+[node name="LevelClearAnim" parent="." unique_id=1521425451 instance=ExtResource("12_ucypk")]
+visibility_layer = 2
+z_index = 4096
+z_as_relative = false
+position = Vector2(995, -517)

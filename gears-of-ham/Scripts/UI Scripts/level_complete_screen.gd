@@ -1,9 +1,9 @@
 extends VBoxContainer
 
 signal completionSceneChanged
-@onready var replay: Button = $Replay
-@onready var level_select: Button = $"Level Select"
-@onready var main_menu: Button = $MainMenu
+@onready var replay: TextureButton = $Replay
+@onready var level_select: TextureButton = $"LevelSelect"
+@onready var main_menu: TextureButton = $MainMenu
 
 const level_select_scene_path: String = "res://Scenes/UI Scenes/Menus/LevelSelect.tscn"
 const main_menu_scene_path: String = "res://Scenes/UI Scenes/Menus/MainMenu.tscn"

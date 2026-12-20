@@ -4,11 +4,19 @@
 [ext_resource type="Script" uid="uid://ch64rjki160mb" path="res://Scripts/GearLogics/level_condition.gd" id="2_qq02n"]
 [ext_resource type="Script" uid="uid://bf38648i2hh4n" path="res://Scripts/GearLogics/win_goal.gd" id="3_dmqa6"]
 [ext_resource type="PackedScene" uid="uid://wyquptjadbo2" path="res://Scenes/UI Scenes/LevelLayout.tscn" id="4_7lioe"]
+[ext_resource type="Texture2D" uid="uid://7wsilsfgf7ob" path="res://Resources/UIAssets/GearLevelUI/Interface_Gameplay_InventoryButton_8Gear_Unselected.png" id="5_brlfv"]
 [ext_resource type="Script" uid="uid://bly17yetgy83j" path="res://Scripts/UI Scripts/gear_board.gd" id="5_m6847"]
 [ext_resource type="Script" uid="uid://18fa8xg0udt2" path="res://Scripts/GearLogics/starter_gear.gd" id="6_nqddg"]
+[ext_resource type="Texture2D" uid="uid://ch70uw7ulse2w" path="res://Resources/UIAssets/GearLevelUI/Interface_Gameplay_InventoryButton_8Gear_Hovered.png" id="6_wxlcp"]
 [ext_resource type="Script" uid="uid://dkq8vjko5iyd5" path="res://Scripts/GearLogics/target_gear.gd" id="7_2vii5"]
+[ext_resource type="Texture2D" uid="uid://dlwagny0pellv" path="res://Resources/UIAssets/GearLevelUI/Interface_Gameplay_InventoryButton_12Gear_Unselected.png" id="7_7px51"]
 [ext_resource type="PackedScene" uid="uid://ct8hoayjc28rk" path="res://Scenes/UI Scenes/Menus/PauseMenu.tscn" id="8_7ssh6"]
+[ext_resource type="Texture2D" uid="uid://dm5cipskq2nfn" path="res://Resources/UIAssets/GearLevelUI/Interface_Gameplay_InventoryButton_12Gear_Hovered.png" id="8_mvku6"]
 [ext_resource type="PackedScene" uid="uid://bslnh446hi4lb" path="res://Scenes/UI Scenes/Menus/Transition/SceneTransition.tscn" id="9_brlfv"]
+[ext_resource type="Texture2D" uid="uid://cbcka1fdfydnn" path="res://Resources/UIAssets/GearLevelUI/Interface_Gameplay_InventoryButton_16Gear_Unselected.png" id="9_xc3au"]
+[ext_resource type="Texture2D" uid="uid://dnlnxp24chp05" path="res://Resources/UIAssets/GearLevelUI/Interface_Gameplay_InventoryButton_16Gear_Hovered.png" id="10_ejbbi"]
+[ext_resource type="Texture2D" uid="uid://m64ijg72x8bq" path="res://Resources/UIAssets/GearLevelUI/Interface_Gameplay_InventoryButton_Belt_Unselected.png" id="11_qt6hr"]
+[ext_resource type="Texture2D" uid="uid://dw106ontq1x2x" path="res://Resources/UIAssets/GearLevelUI/Interface_Gameplay_InventoryButton_Belt_Unselected copy.png" id="12_rtf6d"]
 
 [sub_resource type="Resource" id="Resource_ca5bt"]
 script = ExtResource("3_dmqa6")
@@ -33,49 +41,51 @@ goals = Array[ExtResource("3_dmqa6")]([SubResource("Resource_ca5bt"), SubResourc
 win_path = "\"res://Scenes/UI Scenes/Menus/MainMenu.tscn\""
 metadata/_custom_type_script = "uid://ch64rjki160mb"
 
-[node name="UI" parent="." unique_id=1468897536 instance=ExtResource("4_7lioe")]
+[node name="UI" parent="." unique_id=1468897536 node_paths=PackedStringArray("condition", "board") instance=ExtResource("4_7lioe")]
 offset_right = 1920.0
 offset_bottom = 1080.0
+level_number = 10
+level_title = "Alex is smelly"
+condition = NodePath("../LevelCondition")
+board = NodePath("../GearBoard")
 
-[node name="InventoryGear" parent="UI/EverythingElse/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="0" unique_id=760405114]
+[node name="InventoryGear" parent="UI/EverythingElse/InventoryBackground/GearMenuBG/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="0" unique_id=760405114]
+disabled = false
+texture_normal = ExtResource("5_brlfv")
+texture_pressed = ExtResource("6_wxlcp")
+texture_hover = ExtResource("6_wxlcp")
 teeth = 8
 count = 3
 
-[node name="InventoryGear2" parent="UI/EverythingElse/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="1" unique_id=1599635414]
+[node name="InventoryGear2" parent="UI/EverythingElse/InventoryBackground/GearMenuBG/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="1" unique_id=1599635414]
+disabled = false
+texture_normal = ExtResource("7_7px51")
+texture_pressed = ExtResource("8_mvku6")
+texture_hover = ExtResource("8_mvku6")
 teeth = 12
 count = 2
 
-[node name="InventoryGear3" parent="UI/EverythingElse/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="2" unique_id=269607932]
+[node name="InventoryGear3" parent="UI/EverythingElse/InventoryBackground/GearMenuBG/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="2" unique_id=269607932]
+disabled = false
+texture_normal = ExtResource("9_xc3au")
+texture_pressed = ExtResource("10_ejbbi")
+texture_hover = ExtResource("10_ejbbi")
 teeth = 16
 count = 1
 
-[node name="InventoryGear4" parent="UI/EverythingElse/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="3" unique_id=548293100]
+[node name="InventoryGear4" parent="UI/EverythingElse/InventoryBackground/GearMenuBG/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="3" unique_id=548293100]
+disabled = false
+texture_normal = ExtResource("11_qt6hr")
+texture_pressed = ExtResource("12_rtf6d")
+texture_hover = ExtResource("12_rtf6d")
 kind = 1
 count = 3
 
-[node name="GoalLabel" type="RichTextLabel" parent="." unique_id=979350413]
-offset_left = 719.98
-offset_top = 398.0
-offset_right = 959.98
-offset_bottom = 533.0
-theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
-theme_override_font_sizes/normal_font_size = 32
-text = "GOAL 120 RPM"
-fit_content = true
-scroll_active = false
-horizontal_alignment = 1
-
-[node name="GoalLabel2" type="RichTextLabel" parent="." unique_id=900100196]
-offset_left = 1540.77
-offset_top = 352.0
-offset_right = 1780.77
-offset_bottom = 487.0
-theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
-theme_override_font_sizes/normal_font_size = 32
-text = "GOAL 135 RPM"
-fit_content = true
-scroll_active = false
-horizontal_alignment = 1
+[node name="AltPadding" type="Control" parent="UI/EverythingElse/InventoryBackground/GearMenuBG/VBoxContainer" parent_id_path=PackedInt32Array(1468897536, 1151276271) index="3" unique_id=1186051838]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 32.0
 
 [node name="GearBoard" type="Control" parent="." unique_id=962489420 node_paths=PackedStringArray("inventory")]
 layout_mode = 3
@@ -90,7 +100,7 @@ size_flags_horizontal = 19
 size_flags_vertical = 19
 mouse_filter = 2
 script = ExtResource("5_m6847")
-inventory = NodePath("../UI/EverythingElse/Inventory Panel")
+inventory = NodePath("../UI/EverythingElse/InventoryBackground/GearMenuBG/Inventory Panel")
 metadata/_custom_type_script = "uid://bly17yetgy83j"
 
 [node name="StarterGear" type="Node2D" parent="GearBoard" unique_id=638667661]

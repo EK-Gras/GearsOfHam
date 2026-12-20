@@ -3,6 +3,11 @@
 [ext_resource type="Theme" uid="uid://58elhy7huw0d" path="res://Resources/MenuTheme.tres" id="1_dk5jh"]
 [ext_resource type="Script" uid="uid://dq4tev78llqvj" path="res://Scripts/UI Scripts/InventoryGearButton.gd" id="1_pxru0"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_156bb"]
+font_size = 40
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
 [node name="InventoryButton" type="TextureButton" unique_id=76040248]
 anchors_preset = 15
 anchor_right = 1.0
@@ -17,36 +22,24 @@ teeth = 0
 count = 0
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1786552297]
-layout_mode = 0
-offset_right = 1920.0
-offset_bottom = 1080.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
+theme_override_constants/margin_left = 128
+theme_override_constants/margin_top = 128
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 64
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1328477929]
-layout_mode = 2
-mouse_filter = 2
-
-[node name="Gear Teeth Display" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=409184029]
-layout_mode = 2
-size_flags_vertical = 3
-mouse_filter = 2
-text = "0"
-fit_content = true
-scroll_active = false
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Gear Count" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=54857257]
+[node name="Gear Count" type="Label" parent="MarginContainer" unique_id=1084111191]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-mouse_filter = 2
 text = "x0"
-fit_content = true
-scroll_active = false
+label_settings = SubResource("LabelSettings_156bb")
 horizontal_alignment = 2
 vertical_alignment = 2
 

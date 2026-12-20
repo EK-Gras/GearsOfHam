@@ -1,5 +1,7 @@
 class_name LevelCondition extends Node
 
+const LEVEL_CLEAR_ANIM = preload("res://Scenes/AnimatedSprites/level_clear_anim.tscn")
+
 signal level_won
 
 @export_category("WIN CONDITIONS")
@@ -11,6 +13,7 @@ signal level_won
 var is_won: bool = false
 var _targets: Array[Gear] = []
 var _held: Array[float] = []
+var _clear_anim: AnimatedSprite2D = null
 
 func _ready() -> void:
 	
@@ -45,5 +48,6 @@ func _process(delta: float) -> void:
 	
 	if all_held:
 		is_won = true
+		get_tree().call_group(&"target_gears", &"celebrate")
 		print("LEVEL WON")
 		level_won.emit()

@@ -3,11 +3,12 @@ class_name Gear extends RotatingPart
 
 const OUTLINE_GLOW_PATH: String = "res://Resources/Shaders/OutlineGlow.gdshader"
 
-const TOOTH_ARC: float = 27.5 # SHARED TOOTH SIZE
+const TOOTH_ARC: float = 17.5 # SHARED TOOTH SIZE
 const TOOTH_HEIGHT: float = 5.0
 const JAM_COLOR := Color(0.2, 0.05, 0.05)
 const OUTLINE_SIZE: int = 4
 const SPRITE_FILL: float = 1.0
+const CENTER_FILL: float = 0.6
 
 const TEXTURES_BY_GEAR: Dictionary = {
 	8: { 
@@ -50,6 +51,10 @@ var source: StarterGear = null
 var home: InventoryGearButton = null
 
 var _sprite: Sprite2D = null
+var _center_sprites: Array[AnimatedSprite2D] = []
+
+func _init() -> void:
+	z_index = 1
 
 func _ready() -> void:
 	_refresh_sprite()
@@ -67,6 +72,33 @@ func _get_arrow_dir() -> int:
 
 func _draw_extras(_font: Font, _inner: float) -> void:
 	pass
+
+func _on_sprite_refreshed() -> void:
+	pass
+
+func _get_center_fill() -> float:
+	return CENTER_FILL
+
+func _add_center_sprite(scene: PackedScene) -> AnimatedSprite2D:
+	var sprite = scene.instantiate() as AnimatedSprite2D
+	sprite.show_behind_parent = true
+	add_child(sprite, false, Node.INTERNAL_MODE_FRONT)
+	_center_sprites.append(sprite)
+	return sprite
+
+func _fix_center_sprites() -> void:
+	var inner: float = get_pitch_radius() - TOOTH_HEIGHT
+	
+	for sprite in _center_sprites:
+		if sprite.sprite_frames == null:
+			continue
+		
+		var tex: Texture2D = sprite.sprite_frames.get_frame_texture(sprite.animation, 0)
+		if tex == null:
+			continue
+		
+		sprite.scale = Vector2.ONE * (inner * 2.0 * _get_center_fill() / tex.get_width())
+		sprite.rotation = -rotation
 
 # =================
 # METHOD OVERWRITES
@@ -116,6 +148,8 @@ func _snap_in_editor() -> void:
 
 func advance(delta: float) -> void:
 	super(delta)
+	for sprite in _center_sprites:
+		sprite.rotation = -rotation
 	queue_redraw()
 
 # ======
@@ -147,6 +181,8 @@ func _refresh_sprite() -> void:
 	
 	_refresh_tint()
 	_apply_outline()
+	_on_sprite_refreshed()
+	_fix_center_sprites()
 
 func _refresh_tint() -> void:
 	if _sprite != null:

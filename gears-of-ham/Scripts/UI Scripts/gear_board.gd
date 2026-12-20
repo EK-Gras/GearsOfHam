@@ -1,5 +1,7 @@
 class_name GearBoard extends Control
 
+const LEVEL_CLEAR_ANIM = preload("res://Scenes/AnimatedSprites/level_clear_anim.tscn")
+
 const SNAP_DISTANCE: float = 24.0
 
 @export var inventory: Container
@@ -27,6 +29,13 @@ func get_gears() -> Array[Gear]:
 		if child is Gear and not child.is_queued_for_deletion():
 			gears.append(child)
 	return gears
+
+func count_player_gears() -> int:
+	var count: int = 0
+	for gear in get_gears():
+		if not (gear is StarterGear or gear is TargetGear):
+			count += 1
+	return count
 
 func get_conveyors() -> Array[Conveyor]:
 	var belts: Array[Conveyor] = []
