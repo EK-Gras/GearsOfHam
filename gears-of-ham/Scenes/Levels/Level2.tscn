@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://wyquptjadbo2" path="res://Scenes/UI Scenes/LevelLayout.tscn" id="4_ngp1c"]
 [ext_resource type="Script" uid="uid://bly17yetgy83j" path="res://Scripts/UI Scripts/gear_board.gd" id="5_u5eb6"]
 [ext_resource type="Script" uid="uid://18fa8xg0udt2" path="res://Scripts/GearLogics/starter_gear.gd" id="6_tbiw2"]
-[ext_resource type="Script" uid="uid://baf8lnnwcglxs" path="res://Scripts/GearLogics/gear_object.gd" id="7_ab8bd"]
+[ext_resource type="Script" uid="uid://dkq8vjko5iyd5" path="res://Scripts/GearLogics/target_gear.gd" id="7_d1swa"]
 [ext_resource type="PackedScene" uid="uid://ct8hoayjc28rk" path="res://Scenes/UI Scenes/Menus/PauseMenu.tscn" id="8_w5ayf"]
 [ext_resource type="PackedScene" uid="uid://bslnh446hi4lb" path="res://Scenes/UI Scenes/Menus/Transition/SceneTransition.tscn" id="9_ya3ly"]
 
@@ -59,7 +59,7 @@ fit_content = true
 scroll_active = false
 horizontal_alignment = 1
 
-[node name="GearBoard" type="Control" parent="." unique_id=962489420]
+[node name="GearBoard" type="Control" parent="." unique_id=962489420 node_paths=PackedStringArray("inventory")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -72,6 +72,7 @@ size_flags_horizontal = 19
 size_flags_vertical = 19
 mouse_filter = 2
 script = ExtResource("5_u5eb6")
+inventory = NodePath("../UI/EverythingElse/Inventory Panel")
 metadata/_custom_type_script = "uid://bly17yetgy83j"
 
 [node name="StarterGear" type="Node2D" parent="GearBoard" unique_id=638667661]
@@ -81,12 +82,12 @@ target_rpm = 60.0
 color = Color(0.96862745, 0.5803922, 0.11372549, 1)
 metadata/_custom_type_script = "uid://18fa8xg0udt2"
 
-[node name="TargetGear" type="Node2D" parent="GearBoard" unique_id=648217526]
+[node name="TargetGear" type="Node2D" parent="GearBoard" unique_id=2132801922]
 position = Vector2(1424, 707)
-script = ExtResource("7_ab8bd")
+script = ExtResource("7_d1swa")
 teeth = 12
 color = Color(0.15294118, 0.6666667, 0.88235295, 1)
-metadata/_custom_type_script = "uid://baf8lnnwcglxs"
+metadata/_custom_type_script = "uid://dkq8vjko5iyd5"
 
 [node name="PauseMenu" parent="." unique_id=1841790647 instance=ExtResource("8_w5ayf")]
 visible = false

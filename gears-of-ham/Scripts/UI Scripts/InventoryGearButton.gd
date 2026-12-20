@@ -14,7 +14,7 @@ enum Kind { GEAR, CONVEYOR }
 		kind = value
 		_refresh()
 
-@export_enum("8:8", "10:10", "12:12", "16:16")  var teeth: int = 8:
+@export_enum("8:8", "12:12", "16:16")  var teeth: int = 8:
 	set(value):
 		teeth = value
 		_refresh()

@@ -301,8 +301,39 @@ func _solve(starter: StarterGear) -> void:
 		for gear in group:
 			gear.speed_ratio = 0.0
 			gear.set_jammed(true)
+
+# ========
+# OUTLINES
+# ========
+
+func _update_outlines() -> void:
 	
+	var gears: Array[Gear] = get_gears()
+	var lit: Gear = null
+	
+	var held: Gear = null
+	for gear in gears:
+		if gear.is_selected:
+			held = gear
+			break
+	
+	if held != null:
+		lit = held.find_snap_target(SNAP_DISTANCE)
+	else:
+		var point: Vector2 = get_global_mouse_position()
+		if get_global_rect().has_point(point):
+			gears.reverse()
+			for gear in gears:
+				if gear.movable and gear.contains_global_point(point):
+					lit = gear
+					break
+	
+	for gear in gears:
+		gear.is_outline = gear == lit
+
 func _process(delta: float) -> void:
+	
+	_update_outlines()
 	
 	if delta <= 0.0:
 		return

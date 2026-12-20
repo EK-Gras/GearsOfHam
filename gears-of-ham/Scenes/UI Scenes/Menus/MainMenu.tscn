@@ -92,6 +92,7 @@ alignment = 0
 
 [node name="SceneTransition" parent="." unique_id=2061957532 instance=ExtResource("3_g2dfc")]
 visible = false
+mouse_filter = 2
 
 [node name="Fade_Timer" type="Timer" parent="SceneTransition" unique_id=349756075]
 wait_time = 0.3

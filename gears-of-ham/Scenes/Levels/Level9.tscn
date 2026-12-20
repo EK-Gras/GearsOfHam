@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://wyquptjadbo2" path="res://Scenes/UI Scenes/LevelLayout.tscn" id="4_el1rd"]
 [ext_resource type="Script" uid="uid://bly17yetgy83j" path="res://Scripts/UI Scripts/gear_board.gd" id="5_bks1i"]
 [ext_resource type="Script" uid="uid://18fa8xg0udt2" path="res://Scripts/GearLogics/starter_gear.gd" id="6_8nne8"]
-[ext_resource type="Script" uid="uid://baf8lnnwcglxs" path="res://Scripts/GearLogics/gear_object.gd" id="7_71jdt"]
+[ext_resource type="Script" uid="uid://dkq8vjko5iyd5" path="res://Scripts/GearLogics/target_gear.gd" id="7_fkr78"]
 [ext_resource type="PackedScene" uid="uid://ct8hoayjc28rk" path="res://Scenes/UI Scenes/Menus/PauseMenu.tscn" id="8_7qilm"]
 [ext_resource type="PackedScene" uid="uid://bslnh446hi4lb" path="res://Scenes/UI Scenes/Menus/Transition/SceneTransition.tscn" id="9_83nd1"]
 
@@ -37,27 +37,23 @@ metadata/_custom_type_script = "uid://ch64rjki160mb"
 offset_right = 1920.0
 offset_bottom = 1080.0
 
-[node name="InventoryGear" parent="UI/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="0" unique_id=760405114]
+[node name="InventoryGear" parent="UI/EverythingElse/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="0" unique_id=760405114]
 teeth = 8
 count = 2
 
-[node name="InventoryGear2" parent="UI/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="1" unique_id=1599635414]
+[node name="InventoryGear2" parent="UI/EverythingElse/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="1" unique_id=1599635414]
 teeth = 16
 count = 2
 
-[node name="InventoryGear3" parent="UI/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="2" unique_id=269607932]
+[node name="InventoryGear3" parent="UI/EverythingElse/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="2" unique_id=269607932]
 kind = 1
 teeth = 16
 count = 2
 
-[node name="InventoryGear4" parent="UI/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="3" unique_id=548293100]
+[node name="InventoryGear4" parent="UI/EverythingElse/Inventory Panel" parent_id_path=PackedInt32Array(1468897536, 1506134905) index="3" unique_id=548293100]
 visible = false
 kind = 1
 count = 1
-
-[node name="LevelLabel" parent="UI/LevelPanel" parent_id_path=PackedInt32Array(1468897536, 1415803866) index="1" unique_id=1103113748]
-text = "Level 9
-"
 
 [node name="GoalLabel" type="RichTextLabel" parent="." unique_id=2044439065]
 offset_left = 714.305
@@ -96,7 +92,7 @@ size_flags_horizontal = 19
 size_flags_vertical = 19
 mouse_filter = 2
 script = ExtResource("5_bks1i")
-inventory = NodePath("../UI/Inventory Panel")
+inventory = NodePath("../UI/EverythingElse/Inventory Panel")
 metadata/_custom_type_script = "uid://bly17yetgy83j"
 
 [node name="StarterGear" type="Node2D" parent="GearBoard" unique_id=638667661]
@@ -107,27 +103,29 @@ teeth = 12
 color = Color(0.96862745, 0.5803922, 0.11372549, 1)
 metadata/_custom_type_script = "uid://18fa8xg0udt2"
 
-[node name="TargetGear" type="Node2D" parent="GearBoard" unique_id=2067450759]
+[node name="TargetGear" type="Node2D" parent="GearBoard" unique_id=1182004030]
 position = Vector2(831, 744)
-script = ExtResource("7_71jdt")
+script = ExtResource("7_fkr78")
 teeth = 12
 color = Color(0.15294118, 0.6666667, 0.88235295, 1)
 show_teethnum = false
-metadata/_custom_type_script = "uid://baf8lnnwcglxs"
+metadata/_custom_type_script = "uid://dkq8vjko5iyd5"
 
-[node name="TargetGear2" type="Node2D" parent="GearBoard" unique_id=648217526]
+[node name="TargetGear2" type="Node2D" parent="GearBoard" unique_id=1238815116]
 position = Vector2(1626, 758)
-script = ExtResource("7_71jdt")
+script = ExtResource("7_fkr78")
 color = Color(0.15294118, 0.6666667, 0.88235295, 1)
 show_teethnum = false
-metadata/_custom_type_script = "uid://baf8lnnwcglxs"
+metadata/_custom_type_script = "uid://dkq8vjko5iyd5"
 
 [node name="PauseMenu" parent="." unique_id=1841790647 instance=ExtResource("8_7qilm")]
+visible = false
 offset_left = -5.52
 offset_right = 1920.0
 offset_bottom = 1080.0
 
 [node name="SceneTransition" parent="." unique_id=2061957532 instance=ExtResource("9_83nd1")]
+visible = false
 
 [node name="Fade_Timer" type="Timer" parent="SceneTransition" unique_id=1006522864]
 wait_time = 0.3
@@ -135,7 +133,6 @@ one_shot = true
 
 [connection signal="level_won" from="LevelCondition" to="." method="_on_level_condition_level_won"]
 [connection signal="mainMenu" from="PauseMenu" to="." method="_main_menu_emitted"]
-[connection signal="completionSceneChanged" from="SceneTransition/LevelCompleteScreen" to="." method="_completion_scene_changed_emitted"]
 [connection signal="timeout" from="SceneTransition/Fade_Timer" to="." method="_on_fade_timer_timeout"]
 
 [editable path="UI"]

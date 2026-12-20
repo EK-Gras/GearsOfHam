@@ -9,6 +9,7 @@ signal mainMenu
 var paused = false
 
 func _ready():
+	
 	# make sure ui contents are hidden
 	for child in get_children():
 		child.hide()
@@ -50,8 +51,12 @@ func _on_options_pressed() -> void:
 	options_container.show()
 
 func _on_main_menu_pressed() -> void:
+	paused = false
+	get_tree().paused = false
 	mainMenu.emit()
-	print("main menu emitted")
+	get_tree().change_scene_to_file("res://Scenes/UI Scenes/Menus/MainMenu.tscn")
+	#mainMenu.emit()
+	#print("main menu emitted")
 
 func _on_back_pressed() -> void:
 	options_container.hide()

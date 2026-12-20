@@ -22,6 +22,8 @@ func _ready() -> void:
 				node = owner.get_node_or_null(goal.target_gear)
 		if node == null:
 			push_warning("Level Condition: a goal has no valid target gear")
+		if node is TargetGear:
+			node.goal = goal
 		_targets.append(node as Gear)
 		_held.append(0.0)
 
